@@ -1,5 +1,6 @@
 """Run the Kakao preview on loopback. REST credentials stay in the server."""
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -110,7 +111,18 @@ class Handler(BaseHTTPRequestHandler):
             '/': ('index.html', 'text/html; charset=utf-8'),
             '/index.html': ('index.html', 'text/html; charset=utf-8'),
             '/kakao-map.js': ('kakao-map.js', 'text/javascript; charset=utf-8'),
+            '/phrasebook.js': ('phrasebook.js', 'text/javascript; charset=utf-8'),
+            '/facility-translations.js': ('facility-translations.js', 'text/javascript; charset=utf-8'),
         }
+        if path == '/sw.js':
+            manifest = {
+                url: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+                for url, (name, _) in files.items() if url != '/index.html'
+            }
+            worker = (ROOT / 'sw.js').read_text(encoding='utf-8')
+            worker = worker.replace('/* ASSET_MANIFEST */ {}', json.dumps(manifest))
+            self.respond(200, 'text/javascript; charset=utf-8', worker.encode())
+            return
         if path not in files:
             self.json(404, {'error': 'not_found'})
             return

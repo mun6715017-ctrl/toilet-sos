@@ -16,7 +16,7 @@ main{width:100%;padding:16px max(14px,env(safe-area-inset-right)) calc(86px + en
 input,select,textarea{font-size:16px}
 .filters{gap:5px;margin:8px 0}.filters button{font-size:13px;padding-inline:9px}
 #listTitle{font-size:20px}
-#results{margin-top:8px}
+#results{margin-top:8px;grid-template-columns:minmax(0,1fr)}
 .place{border-radius:16px;padding:11px}
 .place:first-child{min-height:148px;padding:12px 57px 12px 12px}
 .place:first-child .save{right:8px;top:8px}
@@ -35,11 +35,12 @@ body:has(.intro:not([hidden])) { background:#fdfdfe }
 .intro h1 {font-size:clamp(30px,8vw,38px);line-height:1.17;margin:24px 0 12px;font-weight:850}
 .intro-brand p {color:#43596e;font-size:16px}
 .intro-options {display:grid;gap:8px}
+#welcomeOptions{grid-template-columns:repeat(2,minmax(0,1fr))}
 .intro-options button {background:#eff1f3;border-radius:16px;min-height:54px;font-size:17px}
 .flow-top {display:flex;justify-content:space-between;align-items:center;gap:10px}
 .flow-back {border-radius:50%;width:44px;padding:0;font-size:25px;background:#eff1f3}
 .flow-lang {width:auto;min-height:44px;border:0;background:#eff1f3;border-radius:24px;padding:8px 12px;font-weight:750}
-#needs h1 {max-width:12em;margin:22px 8px 24px}
+#needs h1 {max-width:12em;margin:22px auto 24px;text-align:center}
 .need-option {display:flex;align-items:center;text-align:start;gap:18px;min-height:80px;padding:12px 20px;border:2px solid transparent}
 .need-option[aria-pressed=true] {border-color:#2d7ef0;background:#e7f1fc;color:#102033}
 .need-icon {font-size:29px}
@@ -57,6 +58,7 @@ body:has(.intro:not([hidden])) { background:#fdfdfe }
 #streetMap .wc-badge.first-pin {width:38px;min-height:38px;height:38px;font-size:17px;background:#184ec7;box-shadow:0 0 0 3px #8abaff,0 2px 7px #18365b6b}
 #streetMap .wc-badge:focus-visible {outline:3px solid #092c63;outline-offset:2px}
 .place-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:7px}
+.place-tags .tag{max-width:100%;overflow-wrap:anywhere}
 .place:first-child {background:#f0f6ff;color:var(--ink);border:1px solid #b9d3fa;min-height:0;display:block}
 .place:first-child .muted {color:#455d7a}
 .place > .action {margin-top:8px;min-height:40px;padding:7px 14px}
@@ -67,18 +69,47 @@ body:has(.intro:not([hidden])) { background:#fdfdfe }
 #streetMap.is-routing .wc-badge {opacity:.42}
 #streetMap .walk-arrow {width:23px;height:23px;display:grid;place-items:center;box-sizing:border-box;border:2px solid #fff;border-radius:50%;background:#174ec5;color:#fff;box-shadow:0 1px 5px #1945787d}
 #streetMap .walk-arrow > span {font:800 15px/1 system-ui,sans-serif;text-align:center}
-.reference-pin,.route-end{display:grid;place-items:center;width:20px;height:20px;border:3px solid white;border-radius:50%;background:#176be0;color:white;font-weight:800}.route-end{width:32px;height:32px;font-size:11px}.route-steps{margin:10px 0 4px;padding-inline-start:20px;font-size:13px}</style></head><body>
+.reference-pin,.route-end{display:grid;place-items:center;width:20px;height:20px;border:3px solid white;border-radius:50%;background:#176be0;color:white;font-weight:800}.route-end{width:32px;height:32px;font-size:11px}.selected-place-pin{background:#bd4a00;border-radius:4px;transform:rotate(45deg);box-shadow:0 0 0 2px #733000}.route-steps{margin:10px 0 4px;padding-inline-start:20px;font-size:13px}
+.phrase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.phrase-grid button,#phraseActions button,#phraseDialog button,[data-phrase-open]{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.phrase-entry{display:flex;justify-content:center;align-items:center;gap:8px;line-height:1.25}
+.phrase-entry[hidden]{display:none}
+.phrase-entry:focus-visible{outline:2px solid #0870d2;outline-offset:3px}
+.phrase-entry-icon{flex:none;line-height:1}
+#mapPhrase{width:100%;min-height:52px;margin:10px 0 14px;border-radius:14px;background:#ffd8bc;color:#653415;font-size:16px;font-weight:800}
+.dock .phrase-entry{flex:1.7;min-width:44px;white-space:normal;gap:4px;background:#dceaff;color:#163c73}
+.dock .phrase-entry[aria-pressed=true]{background:#2460bf;color:#fff}
+#detail .phrase-entry{border:1px solid #e7b596;background:#fff0e4;color:#653415}
+#phraseActions{display:flex;flex-wrap:wrap;gap:8px}
+#phraseKorean,#phraseLargeText{color:#132a46;font-weight:800;word-break:keep-all;overflow-wrap:anywhere;user-select:text}
+#phraseKorean{font-size:clamp(24px,6vw,34px)}
+#phraseDialog{width:min(92vw,45rem);max-height:90dvh;background:#fff;color:#132a46;border:0;border-radius:20px;padding:clamp(16px,5vw,36px);box-sizing:border-box;text-align:center;overflow:auto}
+#phraseDialog::backdrop{background:#142741c9}
+#phraseLargeText{font-size:clamp(30px,9vw,68px);margin:24px 0}
+#detail,.place,.top,#phrasebook{overflow-wrap:anywhere}
+#liveLanguage{max-width:110px;min-height:44px}
+#placeSearchForm .row{display:grid;grid-template-columns:minmax(0,1fr) auto}
+#placeSearchForm .row>*{min-width:0}
+#placeSearchForm button,#phraseBack{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+#placeSearchForm #placeSubmit{white-space:nowrap;overflow-wrap:normal}
+</style></head><body>
 <section id="welcome" class="intro welcome" lang="ko">
   <div class="intro-brand">
     <span class="intro-icon" aria-hidden="true">🚻</span>
     <h1>Toilet SOS</h1>
-    <p>가까운 화장실을 바로 찾아드려요</p>
+    <p id="welcomeTagline">가까운 화장실을 바로 찾아드려요</p>
   </div>
-  <div class="intro-options" aria-label="언어 선택">
+  <div id="welcomeOptions" class="intro-options" aria-label="언어 선택">
     <button data-lang="ko" lang="ko">한국어</button>
     <button data-lang="en" lang="en">English</button>
     <button data-lang="ja" lang="ja">日本語</button>
     <button data-lang="zh-Hans" lang="zh-Hans">简体中文</button>
+    <button data-lang="zh-Hant" lang="zh-Hant">繁體中文</button>
+    <button data-lang="es" lang="es">Español</button>
+    <button data-lang="vi" lang="vi">Tiếng Việt</button>
+    <button data-lang="th" lang="th">ไทย</button>
+    <button data-lang="fil" lang="fil">Filipino</button>
+    <button data-lang="id" lang="id">Bahasa Indonesia</button>
   </div>
 </section>
 <section id="needs" class="intro" hidden>
@@ -92,22 +123,47 @@ body:has(.intro:not([hidden])) { background:#fdfdfe }
   </div>
   <div class="need-actions"><button class="blue-action" id="findNearby"></button><button id="findStation"></button></div>
 </section>
-<main id="app" hidden><header class="top"><div><small class="area">④ 명동역 기준 · 반경 1km</small><h1>TOILET SOS</h1></div><button data-view="settings">설정</button></header>
-<section id="explore"><div class="explore-back"><button class="flow-back" id="backToNeeds" aria-label="뒤로">‹</button></div><div class="panel row location"><div id="locationStatus" role="status"></div><button id="retryLocation">위치 다시 확인</button></div><input type="search" id="search" placeholder="시설명이나 주소 검색" aria-label="시설명이나 주소 검색">
+<main id="app" hidden><header class="top"><div><small class="area" id="serviceArea"></small><h1>TOILET SOS</h1></div><div class="stack"><select id="liveLanguage"></select></div></header>
+<p id="connectionStatus" class="notice" role="status" hidden></p><section id="explore"><div class="explore-back"><button class="flow-back" id="backToNeeds" aria-label="뒤로">‹</button></div><div class="panel row location"><div id="locationStatus" role="status"></div><button id="retryLocation">위치 다시 확인</button></div>
+<form id="placeSearchForm" class="panel stack" hidden>
+<label for="placeQuery" id="placeSearchLabel"></label>
+<div class="row"><input type="search" id="placeQuery" required maxlength="100"><button id="placeSubmit"></button></div>
+<p id="placeStatus" class="muted" role="status" hidden></p>
+<div id="placeCandidates" class="stack" hidden></div>
+<button type="button" id="placeReset" hidden></button>
+</form>
+<button type="button" id="mapPhrase" class="phrase-entry" data-phrase-open></button>
 <div class="row"><div><h2 id="listTitle">주변 화장실</h2><small id="dataCaption" class="muted"></small></div><button id="toggleMap" aria-pressed="false">지도 보기</button></div><div id="map" class="map-panel" hidden><div id="streetMap" role="region"></div><p id="mapStatus" class="muted" role="status"></p></div><section id="walking" class="walk-panel" hidden aria-live="polite"></section>
 <div id="results" class="stack" aria-live="polite"></div></section>
 <section id="detail" class="stack" hidden></section>
+<section id="phrasebook" class="panel stack" hidden>
+ <button type="button" id="phraseBack"></button>
+ <h2 id="phraseTitle"></h2>
+ <div id="phraseChoices" class="phrase-grid"></div>
+ <section id="phraseCard" hidden>
+  <h3 id="phraseSituation"></h3><p id="phraseTranslation"></p>
+  <p id="phrasePrompt"></p><p id="phraseKorean" lang="ko" tabindex="-1"></p>
+  <div id="phraseActions"><button id="phraseEnlarge"></button><button id="phrasePlay"></button><button id="phraseCopy"></button></div>
+  <p id="phraseFeedback" role="status"></p>
+ </section>
+</section>
+<dialog id="phraseDialog" aria-labelledby="phraseLargeText">
+ <p id="phraseLargeText" lang="ko"></p><form method="dialog"><button id="phraseClose" autofocus></button></form>
+</dialog>
 <section id="report" hidden><form id="reportForm" class="panel stack"><h2>화장실 정보 제보</h2><label>시설명<input name="place" required></label><label>제보 유형<select name="kind"><option>운영시간 변경</option><option>출입 조건 변경</option><option>위치 오류</option><option>새 화장실</option></select></label><label>확인한 내용<textarea name="note" rows="3" required></textarea></label><button class="action" type="submit">제보 미리보기</button><p id="receipt" role="status"></p></form></section>
 <section id="settings" class="panel stack" hidden><h2>설정</h2><label>탐색 화면 기본 보기<select id="mode"><option value="list">목록</option><option value="map" selected>지도와 목록</option></select></label><button id="changeLanguage">언어</button></section>
-<nav class="dock" aria-label="앱 메뉴"><button data-view="explore" aria-pressed="true">탐색</button><button data-view="saved" aria-pressed="false">저장</button><button data-view="report" aria-pressed="false">제보</button></nav>
+<nav class="dock" aria-label="앱 메뉴"><button data-view="explore" aria-pressed="true">탐색</button><button data-view="saved" aria-pressed="false">저장</button><button data-view="report" aria-pressed="false">제보</button><button type="button" id="dockPhrase" class="phrase-entry" data-phrase-open aria-pressed="false"></button></nav>
 </main>
-<script type="application/json" id="restroomData">{"schemaVersion":1,"center":{"lat":37.5609,"lng":126.986},"radiusM":1000,"facilities":[{"id":"seoul-289725","name":"명동역(4)","address":"서울특별시 중구 퇴계로 126","lat":37.56091007,"lng":126.98594707,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":"지하1층 2,3,4,5,6,7,8번 출구쪽, 게이트내","accessNote":"개찰구 안쪽","coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-02-12","sourceDates":{"서울교통공사_역사공중화장실정보_20260212 (1).csv":"2026-02-12"},"sources":["서울시 공중화장실 위치정보.csv","서울교통공사_역사공중화장실정보_20260212 (1).csv"]},{"id":"seoul-289724","name":"명동역지하상가","address":"서울특별시 중구 퇴계로 124","lat":37.56085829,"lng":126.98537024,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289723","name":"명동주민센터","address":"서울특별시 중구 퇴계로20길 3","lat":37.56004794,"lng":126.98581835,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289743","name":"남산동공영주차장 화장실","address":"서울특별시 중구 퇴계로20길 24","lat":37.55923226,"lng":126.98559755,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289742","name":"남산예장공영주차장 화장실","address":"서울특별시 중구 퇴계로26길 36","lat":37.55988737,"lng":126.9889388,"category":"공공개방","hours":"06:00~24:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289703","name":"서울충무로2가우체국","address":"서울특별시 중구 삼일대로6길 5","lat":37.56254123,"lng":126.98930724,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289704","name":"서울중앙우체국(포스트타워)","address":"서울특별시 중구 소공로 70","lat":37.56159873,"lng":126.98216904,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-12-02","sourceDates":{"공중화장실정보_서울중구.csv":"2024-12-02"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289721","name":"명동파출소","address":"서울특별시 중구 명동길 30","lat":37.56358955,"lng":126.98396845,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-11-27","sourceDates":{"공중화장실정보_서울중구.csv":"2024-11-27"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-291112","name":"한성화교협회","address":"서울특별시 중구 남대문로 52-13","lat":37.56213208,"lng":126.9822389,"category":"민간개방","hours":"09:00~21:00","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-289906","name":"회현지하상가","address":"서울특별시 중구 소공로 65-1","lat":37.56066685,"lng":126.98184773,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-289909","name":"회현119안전센터","address":"서울특별시 중구 소공로 30","lat":37.55820821,"lng":126.98336459,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-291108","name":"YWCA","address":"서울특별시 중구 명동길 73","lat":37.56441054,"lng":126.98623374,"category":"민간개방","hours":"06:00~18:00","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-289929","name":"중부세무서","address":"서울특별시 중구 퇴계로 170","lat":37.56074022,"lng":126.9907276,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-290523","name":"서울중부경찰서 민원실","address":"서울특별시 중구 수표로 27","lat":37.56349456,"lng":126.9896308,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289705","name":"서울중부경찰서 본관","address":"서울특별시 중구 수표로 27","lat":37.56359503,"lng":126.98956505,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289722","name":"명동지하상가","address":"서울특별시 중구 남대문로 72","lat":37.56356415,"lng":126.98209018,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-291117","name":"남산스퀘어(극동빌딩)","address":"서울특별시 중구 퇴계로 173","lat":37.56180714,"lng":126.99113266,"category":"민간개방","hours":"24시간","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-291107","name":"sk리더스뷰 남산","address":"서울특별시 중구 퇴계로 72","lat":37.5591687,"lng":126.98087561,"category":"민간개방","hours":"24시간","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-289920","name":"충무파출소","address":"서울특별시 중구 퇴계로 178","lat":37.56087737,"lng":126.99158456,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289749","name":"남대문세무서","address":"서울특별시 중구 삼일대로 340","lat":37.5650468,"lng":126.9881846,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289607","name":"소공지하상가C","address":"서울특별시 중구 남대문로 73","lat":37.56394935,"lng":126.9812604,"category":"공공개방","hours":"04:30~23:30","generalToilet":true,"accessible":true,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-289913","name":"한국전력공사 서울본부","address":"서울특별시 중구 남대문로 92","lat":37.56527586,"lng":126.98337184,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-291130","name":"CT센터 타워","address":"서울특별시 중구 수표로 34","lat":37.56443945,"lng":126.99032143,"category":"민간개방","hours":"06:00~20:00","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-289948","name":"을지입구 지하상가","address":"서울특별시 중구 을지로 58","lat":37.56611861,"lng":126.98398881,"category":"공공개방","hours":"06:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-291115","name":"매일경제","address":"서울특별시 중구 퇴계로 190","lat":37.56054595,"lng":126.99288054,"category":"민간개방","hours":"07:00~20:00","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-291106","name":"소공빌딩","address":"서울특별시 중구 남대문로7길 33","lat":37.56379581,"lng":126.980017,"category":"민간개방","hours":"영업시작~종료","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-290550","name":"충무로119안전센터","address":"서울특별시 중구 충무로 11","lat":37.56215621,"lng":126.99291273,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-290405","name":"삼익패션타운","address":"서울특별시 중구 남대문시장8길 7","lat":37.56014304,"lng":126.97895536,"category":"민간개방","hours":"06:00~18:00","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-289608","name":"소공지하상가B","address":"서울특별시 중구 소공로 106","lat":37.56404224,"lng":126.97994069,"category":"공공개방","hours":"04:30~23:30","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-289609","name":"소공지하상가A","address":"서울특별시 중구 소공로 106","lat":37.56404224,"lng":126.97994069,"category":"공공개방","hours":"8:00~20:00","generalToilet":true,"accessible":true,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-291116","name":"진고개","address":"서울특별시 중구 충무로 19-1","lat":37.563091,"lng":126.992822,"category":"민간개방","hours":"영업시작~종료","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-289949","name":"을지로입구역(2) 화장실","address":"서울특별시 중구 을지로 42","lat":37.56605093,"lng":126.98237295,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":"지하1층 다게이트 옆","accessNote":"개찰구 바깥","coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-02-12","sourceDates":{"공중화장실정보_서울중구.csv":"2024-12-02","서울교통공사_역사공중화장실정보_20260212 (1).csv":"2026-02-12"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv","서울교통공사_역사공중화장실정보_20260212 (1).csv"]},{"id":"seoul-289905","name":"회현체육센터","address":"서울특별시 중구 퇴계로12길 78","lat":37.55603157,"lng":126.98163785,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289904","name":"회현파출소","address":"서울특별시 중구 퇴계로6길 3-15","lat":37.55844121,"lng":126.97870716,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-11-27","sourceDates":{"공중화장실정보_서울중구.csv":"2024-11-27"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-291111","name":"장교빌딩","address":"서울특별시 중구 삼일대로 363","lat":37.56715654,"lng":126.98705229,"category":"민간개방","hours":"24시간","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-289954","name":"을지로3가역(2) 화장실","address":"서울특별시 중구 을지로 106","lat":37.5662659,"lng":126.9903084,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":"지하1층 다게이트 옆","accessNote":"개찰구 바깥","coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-02-12","sourceDates":{"서울교통공사_역사공중화장실정보_20260212 (1).csv":"2026-02-12"},"sources":["서울시 공중화장실 위치정보.csv","서울교통공사_역사공중화장실정보_20260212 (1).csv"]},{"id":"seoul-289745","name":"남산골한옥마을 정문화장실","address":"서울특별시 중구 퇴계로34길 28","lat":37.55905933,"lng":126.99368047,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289744","name":"남산골한옥마을 중앙화장실","address":"서울특별시 중구 퇴계로34길 28","lat":37.55909785,"lng":126.99372833,"category":"공공개방","hours":"8:00~20:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289908","name":"회현동주민센터","address":"서울특별시 중구 퇴계로8길 46","lat":37.55728607,"lng":126.97935551,"category":"공공개방","hours":"평일 7:00~20:00, 토요일 8:00~17:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289747","name":"남대문지하상가","address":"서울특별시 중구 남대문로 18-2","lat":37.56101258,"lng":126.97791816,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-289921","name":"충무로역(4) 화장실","address":"서울특별시 중구 퇴계로 214","lat":37.56117218,"lng":126.99411075,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":"지하2층 3,4,5,6,7번 출구쪽, 게이트내","accessNote":"개찰구 안쪽","coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-02-12","sourceDates":{"서울교통공사_역사공중화장실정보_20260212 (1).csv":"2026-02-12"},"sources":["서울시 공중화장실 위치정보.csv","서울교통공사_역사공중화장실정보_20260212 (1).csv"]},{"id":"seoul-289907","name":"회현역(4)","address":"서울특별시 중구 퇴계로 54","lat":37.55853531,"lng":126.97823913,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":"게이트내 지하2층","accessNote":"개찰구 안쪽","coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-02-12","sourceDates":{"공중화장실정보_서울중구.csv":"2024-12-02","서울교통공사_역사공중화장실정보_20260212 (1).csv":"2026-02-12"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv","서울교통공사_역사공중화장실정보_20260212 (1).csv"]},{"id":"seoul-289935","name":"중구문화원","address":"서울특별시 중구 청계천로 86","lat":37.56752138,"lng":126.98652685,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-290404","name":"남대문중앙상가","address":"서울특별시 중구 남대문시장4길 3","lat":37.56012645,"lng":126.97763782,"category":"민간개방","hours":"09:00~18:00","generalToilet":null,"accessible":null,"babyChanging":null,"detail":"2,3층","accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"junggu-98d6458a50bdc771","name":"한화빌딩(소공동)","address":"서울특별시 중구 소공로 109 (소공동)","lat":37.5641932757601,"lng":126.97855114166,"category":"민간개방","hours":null,"generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"동일 도로명주소 건물 대표점","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["민간개방화장실 현황(260611).hwpx","소상공인시장진흥공단_상가(상권)정보_서울_202609.csv"]},{"id":"seoul-291110","name":"시그니처타워(서관)","address":"서울특별시 중구 청계천로 100","lat":37.56749996,"lng":126.9884221,"category":"민간개방","hours":"07:00~18:00","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-289711","name":"서울소공동우체국","address":"서울특별시 중구 남대문로1길 34","lat":37.56257962,"lng":126.97757602,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-290407","name":"일신교회","address":"서울특별시 중구 퇴계로6길 36","lat":37.55667211,"lng":126.97894485,"category":"민간개방","hours":"24시간","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-291102","name":"남산돈가스","address":"서울특별시 중구 소파로 23","lat":37.55609799,"lng":126.97953439,"category":"민간개방","hours":"08:00~22:00","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"junggu-683f44aa2faddf7a","name":"오발탄","address":"서울특별시 중구 퇴계로 205 (필동2가)","lat":37.5617534117799,"lng":126.994861496475,"category":"민간개방","hours":null,"generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"동일 도로명주소 건물 대표점","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["민간개방화장실 현황(260611).hwpx","소상공인시장진흥공단_상가(상권)정보_서울_202609.csv"]},{"id":"seoul-289950","name":"을지로동주민센터","address":"서울특별시 중구 을지로3가 65-13","lat":37.56669731,"lng":126.99134999,"category":"공공개방","hours":"08:00~21:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289943","name":"잠두체육회화장실","address":"서울특별시 중구 남산공원길 649","lat":37.55379966,"lng":126.98380269,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"junggu-311e1e801ee1b8d0","name":"본동상가(지하)","address":"서울특별시 중구 남대문시장길 16-4 (남창동)","lat":37.5599132214437,"lng":126.976854666971,"category":"민간개방","hours":null,"generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"동일 도로명주소 건물 대표점","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["민간개방화장실 현황(260611).hwpx","소상공인시장진흥공단_상가(상권)정보_서울_202609.csv"]},{"id":"seoul-289912","name":"호현당화장실","address":"서울특별시 중구 소파로 46","lat":37.5545492,"lng":126.98128328,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289953","name":"을지로3가역(3) 화장실","address":"서울특별시 중구 을지로 129","lat":37.56627504,"lng":126.99265006,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":"가 대합실 역무실 아래 지하 2층","accessNote":"개찰구 안쪽","coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-02-12","sourceDates":{"서울교통공사_역사공중화장실정보_20260212 (1).csv":"2026-02-12"},"sources":["서울시 공중화장실 위치정보.csv","서울교통공사_역사공중화장실정보_20260212 (1).csv"]},{"id":"seoul-289720","name":"목멱산방화장실","address":"서울특별시 중구 남산공원길 609","lat":37.55394057,"lng":126.9898969,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-290547","name":"시청B 지하상가","address":"서울특별시 중구 무교로 6","lat":37.56625411,"lng":126.97915624,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-289915","name":"필동주민센터","address":"서울특별시 중구 퇴계로36길 42","lat":37.56015772,"lng":126.9955974,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289630","name":"관수파출소 1,2층","address":"서울특별시 종로구 삼일대로15길 19","lat":37.56869273,"lng":126.98636415,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-290548","name":"시청A 지하상가","address":"서울특별시 중구 을지로 12","lat":37.56542413,"lng":126.9779561,"category":"공공개방","hours":"06:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-290406","name":"숭례문수입상가","address":"서울특별시 중구 소월로 3","lat":37.55952672,"lng":126.97626705,"category":"민간개방","hours":"06:00~19:00","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-289746","name":"남대문파출소","address":"서울특별시 중구 남대문시장4길 28-16","lat":37.5590137,"lng":126.97639189,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-11-27","sourceDates":{"공중화장실정보_서울중구.csv":"2024-11-27"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-290642","name":"계원빌딩","address":"서울특별시 종로구 청계천로 71","lat":37.56878347,"lng":126.98549997,"category":"민간개방","hours":"06:00~22:30","generalToilet":true,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-289748","name":"남대문시장 공중화장실","address":"서울특별시 중구 남대문시장4길 28-18","lat":37.55896779,"lng":126.97621844,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25","공중화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv","공중화장실 현황(260611).hwpx"]},{"id":"junggu-e1143f8c7acd1d2f","name":"충무로 진양상가(귀금속)","address":"서울특별시 중구 퇴계로 217 (충무로4가)","lat":37.5624292011506,"lng":126.995936697295,"category":"민간개방","hours":null,"generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"동일 도로명주소 건물 대표점","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["민간개방화장실 현황(260611).hwpx","소상공인시장진흥공단_상가(상권)정보_서울_202609.csv"]},{"id":"seoul-291113","name":"한외빌딩","address":"서울특별시 중구 다동길 43","lat":37.56821796,"lng":126.98161478,"category":"민간개방","hours":"07:00~21:00","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-289914","name":"한국관광공사","address":"서울특별시 중구 청계천로 40","lat":37.56852861,"lng":126.98162726,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289741","name":"다동소공원","address":"서울특별시 중구 다동길 15","lat":37.56804819,"lng":126.98040107,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-11-19","sourceDates":{"공중화장실정보_서울중구.csv":"2024-11-19"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289944","name":"인현 지하상가","address":"서울특별시 중구 마른내로 70","lat":37.56428003,"lng":126.99575269,"category":"공공개방","hours":"06:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289710","name":"서울시청 본관 B1층 시민청 출입구","address":"서울특별시 중구 세종대로 110","lat":37.56631736,"lng":126.97782918,"category":"공공개방","hours":"07:00~22:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-289602","name":"시청역(1) 화장실","address":"서울특별시 중구 세종대로 99","lat":37.56543856,"lng":126.9769832,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":"지하1층 5번출구 부근","accessNote":"개찰구 바깥","coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-02-12","sourceDates":{"서울교통공사_역사공중화장실정보_20260212 (1).csv":"2026-02-12"},"sources":["서울시 공중화장실 위치정보.csv","서울교통공사_역사공중화장실정보_20260212 (1).csv"]},{"id":"seoul-289958","name":"을지3구역 지하상가","address":"서울특별시 중구 을지로 131","lat":37.56644535,"lng":126.99407754,"category":"공공개방","hours":"06:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-289758","name":"1호터널","address":"서울특별시 중구 남산공원길 507","lat":37.55433669,"lng":126.99282399,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289917","name":"태평로파출소","address":"서울특별시 중구 다동길 11","lat":37.56800796,"lng":126.9799914,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-11-27","sourceDates":{"공중화장실정보_서울중구.csv":"2024-11-27"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289960","name":"예금보험공사","address":"서울특별시 중구 청계천로 30","lat":37.5685021,"lng":126.98079672,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289584","name":"시청역(2)(지하2층) 화장실","address":"서울특별시 중구 서소문로 133-2","lat":37.56357094,"lng":126.9753739,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":"지하2층 환승통로","accessNote":"개찰구 바깥","coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-02-12","sourceDates":{"서울교통공사_역사공중화장실정보_20260212 (1).csv":"2026-02-12"},"sources":["서울시 공중화장실 위치정보.csv","서울교통공사_역사공중화장실정보_20260212 (1).csv"]},{"id":"seoul-289601","name":"시청역(2)(지하1층) 화장실","address":"서울특별시 중구 서소문로 133-2","lat":37.56357094,"lng":126.9753739,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":"지하1층 9,10번출구 옆","accessNote":"개찰구 안쪽","coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-02-12","sourceDates":{"서울교통공사_역사공중화장실정보_20260212 (1).csv":"2026-02-12"},"sources":["서울시 공중화장실 위치정보.csv","서울교통공사_역사공중화장실정보_20260212 (1).csv"]},{"id":"seoul-289712","name":"서소문파출소","address":"서울특별시 중구 서소문로 131-1","lat":37.56382651,"lng":126.97546696,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-11-27","sourceDates":{"공중화장실정보_서울중구.csv":"2024-11-27"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289916","name":"필동공영주차장 화장실","address":"서울특별시 중구 필동로 55","lat":37.55659947,"lng":126.99587209,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]}]}</script>
+<script type="application/json" id="restroomData">{"schemaVersion":1,"center":{"lat":37.5609,"lng":126.986},"radiusM":1500,"facilities":[{"id":"seoul-289725","name":"명동역(4)","address":"서울특별시 중구 퇴계로 126","lat":37.56091007,"lng":126.98594707,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":"지하1층 2,3,4,5,6,7,8번 출구쪽, 게이트내","accessNote":"개찰구 안쪽","coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-02-12","sourceDates":{"서울교통공사_역사공중화장실정보_20260212 (1).csv":"2026-02-12"},"sources":["서울시 공중화장실 위치정보.csv","서울교통공사_역사공중화장실정보_20260212 (1).csv"]},{"id":"seoul-289724","name":"명동역지하상가","address":"서울특별시 중구 퇴계로 124","lat":37.56085829,"lng":126.98537024,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289723","name":"명동주민센터","address":"서울특별시 중구 퇴계로20길 3","lat":37.56004794,"lng":126.98581835,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289743","name":"남산동공영주차장 화장실","address":"서울특별시 중구 퇴계로20길 24","lat":37.55923226,"lng":126.98559755,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289742","name":"남산예장공영주차장 화장실","address":"서울특별시 중구 퇴계로26길 36","lat":37.55988737,"lng":126.9889388,"category":"공공개방","hours":"06:00~24:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289703","name":"서울충무로2가우체국","address":"서울특별시 중구 삼일대로6길 5","lat":37.56254123,"lng":126.98930724,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289704","name":"서울중앙우체국(포스트타워)","address":"서울특별시 중구 소공로 70","lat":37.56159873,"lng":126.98216904,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-12-02","sourceDates":{"공중화장실정보_서울중구.csv":"2024-12-02"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289721","name":"명동파출소","address":"서울특별시 중구 명동길 30","lat":37.56358955,"lng":126.98396845,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-11-27","sourceDates":{"공중화장실정보_서울중구.csv":"2024-11-27"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-291112","name":"한성화교협회","address":"서울특별시 중구 남대문로 52-13","lat":37.56213208,"lng":126.9822389,"category":"민간개방","hours":"09:00~21:00","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-289906","name":"회현지하상가","address":"서울특별시 중구 소공로 65-1","lat":37.56066685,"lng":126.98184773,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-289909","name":"회현119안전센터","address":"서울특별시 중구 소공로 30","lat":37.55820821,"lng":126.98336459,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-291108","name":"YWCA","address":"서울특별시 중구 명동길 73","lat":37.56441054,"lng":126.98623374,"category":"민간개방","hours":"06:00~18:00","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-289929","name":"중부세무서","address":"서울특별시 중구 퇴계로 170","lat":37.56074022,"lng":126.9907276,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-290523","name":"서울중부경찰서 민원실","address":"서울특별시 중구 수표로 27","lat":37.56349456,"lng":126.9896308,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289705","name":"서울중부경찰서 본관","address":"서울특별시 중구 수표로 27","lat":37.56359503,"lng":126.98956505,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289722","name":"명동지하상가","address":"서울특별시 중구 남대문로 72","lat":37.56356415,"lng":126.98209018,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-291117","name":"남산스퀘어(극동빌딩)","address":"서울특별시 중구 퇴계로 173","lat":37.56180714,"lng":126.99113266,"category":"민간개방","hours":"24시간","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-291107","name":"sk리더스뷰 남산","address":"서울특별시 중구 퇴계로 72","lat":37.5591687,"lng":126.98087561,"category":"민간개방","hours":"24시간","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-289920","name":"충무파출소","address":"서울특별시 중구 퇴계로 178","lat":37.56087737,"lng":126.99158456,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289749","name":"남대문세무서","address":"서울특별시 중구 삼일대로 340","lat":37.5650468,"lng":126.9881846,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289607","name":"소공지하상가C","address":"서울특별시 중구 남대문로 73","lat":37.56394935,"lng":126.9812604,"category":"공공개방","hours":"04:30~23:30","generalToilet":true,"accessible":true,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-289913","name":"한국전력공사 서울본부","address":"서울특별시 중구 남대문로 92","lat":37.56527586,"lng":126.98337184,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-291130","name":"CT센터 타워","address":"서울특별시 중구 수표로 34","lat":37.56443945,"lng":126.99032143,"category":"민간개방","hours":"06:00~20:00","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-289948","name":"을지입구 지하상가","address":"서울특별시 중구 을지로 58","lat":37.56611861,"lng":126.98398881,"category":"공공개방","hours":"06:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-291115","name":"매일경제","address":"서울특별시 중구 퇴계로 190","lat":37.56054595,"lng":126.99288054,"category":"민간개방","hours":"07:00~20:00","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-291106","name":"소공빌딩","address":"서울특별시 중구 남대문로7길 33","lat":37.56379581,"lng":126.980017,"category":"민간개방","hours":"영업시작~종료","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-290550","name":"충무로119안전센터","address":"서울특별시 중구 충무로 11","lat":37.56215621,"lng":126.99291273,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-290405","name":"삼익패션타운","address":"서울특별시 중구 남대문시장8길 7","lat":37.56014304,"lng":126.97895536,"category":"민간개방","hours":"06:00~18:00","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-289608","name":"소공지하상가B","address":"서울특별시 중구 소공로 106","lat":37.56404224,"lng":126.97994069,"category":"공공개방","hours":"04:30~23:30","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-289609","name":"소공지하상가A","address":"서울특별시 중구 소공로 106","lat":37.56404224,"lng":126.97994069,"category":"공공개방","hours":"8:00~20:00","generalToilet":true,"accessible":true,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-291116","name":"진고개","address":"서울특별시 중구 충무로 19-1","lat":37.563091,"lng":126.992822,"category":"민간개방","hours":"영업시작~종료","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-289949","name":"을지로입구역(2) 화장실","address":"서울특별시 중구 을지로 42","lat":37.56605093,"lng":126.98237295,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":"지하1층 다게이트 옆","accessNote":"개찰구 바깥","coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-02-12","sourceDates":{"공중화장실정보_서울중구.csv":"2024-12-02","서울교통공사_역사공중화장실정보_20260212 (1).csv":"2026-02-12"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv","서울교통공사_역사공중화장실정보_20260212 (1).csv"]},{"id":"seoul-289905","name":"회현체육센터","address":"서울특별시 중구 퇴계로12길 78","lat":37.55603157,"lng":126.98163785,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289904","name":"회현파출소","address":"서울특별시 중구 퇴계로6길 3-15","lat":37.55844121,"lng":126.97870716,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-11-27","sourceDates":{"공중화장실정보_서울중구.csv":"2024-11-27"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-291111","name":"장교빌딩","address":"서울특별시 중구 삼일대로 363","lat":37.56715654,"lng":126.98705229,"category":"민간개방","hours":"24시간","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-289954","name":"을지로3가역(2) 화장실","address":"서울특별시 중구 을지로 106","lat":37.5662659,"lng":126.9903084,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":"지하1층 다게이트 옆","accessNote":"개찰구 바깥","coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-02-12","sourceDates":{"서울교통공사_역사공중화장실정보_20260212 (1).csv":"2026-02-12"},"sources":["서울시 공중화장실 위치정보.csv","서울교통공사_역사공중화장실정보_20260212 (1).csv"]},{"id":"seoul-289745","name":"남산골한옥마을 정문화장실","address":"서울특별시 중구 퇴계로34길 28","lat":37.55905933,"lng":126.99368047,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289744","name":"남산골한옥마을 중앙화장실","address":"서울특별시 중구 퇴계로34길 28","lat":37.55909785,"lng":126.99372833,"category":"공공개방","hours":"8:00~20:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289908","name":"회현동주민센터","address":"서울특별시 중구 퇴계로8길 46","lat":37.55728607,"lng":126.97935551,"category":"공공개방","hours":"평일 7:00~20:00, 토요일 8:00~17:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289747","name":"남대문지하상가","address":"서울특별시 중구 남대문로 18-2","lat":37.56101258,"lng":126.97791816,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-289921","name":"충무로역(4) 화장실","address":"서울특별시 중구 퇴계로 214","lat":37.56117218,"lng":126.99411075,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":"지하2층 3,4,5,6,7번 출구쪽, 게이트내","accessNote":"개찰구 안쪽","coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-02-12","sourceDates":{"서울교통공사_역사공중화장실정보_20260212 (1).csv":"2026-02-12"},"sources":["서울시 공중화장실 위치정보.csv","서울교통공사_역사공중화장실정보_20260212 (1).csv"]},{"id":"seoul-289907","name":"회현역(4)","address":"서울특별시 중구 퇴계로 54","lat":37.55853531,"lng":126.97823913,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":"게이트내 지하2층","accessNote":"개찰구 안쪽","coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-02-12","sourceDates":{"공중화장실정보_서울중구.csv":"2024-12-02","서울교통공사_역사공중화장실정보_20260212 (1).csv":"2026-02-12"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv","서울교통공사_역사공중화장실정보_20260212 (1).csv"]},{"id":"seoul-289935","name":"중구문화원","address":"서울특별시 중구 청계천로 86","lat":37.56752138,"lng":126.98652685,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-290404","name":"남대문중앙상가","address":"서울특별시 중구 남대문시장4길 3","lat":37.56012645,"lng":126.97763782,"category":"민간개방","hours":"09:00~18:00","generalToilet":null,"accessible":null,"babyChanging":null,"detail":"2,3층","accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"junggu-98d6458a50bdc771","name":"한화빌딩(소공동)","address":"서울특별시 중구 소공로 109 (소공동)","lat":37.5641932757601,"lng":126.97855114166,"category":"민간개방","hours":null,"generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"동일 도로명주소 건물 대표점","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["민간개방화장실 현황(260611).hwpx","소상공인시장진흥공단_상가(상권)정보_서울_202609.csv"]},{"id":"seoul-291110","name":"시그니처타워(서관)","address":"서울특별시 중구 청계천로 100","lat":37.56749996,"lng":126.9884221,"category":"민간개방","hours":"07:00~18:00","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-289711","name":"서울소공동우체국","address":"서울특별시 중구 남대문로1길 34","lat":37.56257962,"lng":126.97757602,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-290407","name":"일신교회","address":"서울특별시 중구 퇴계로6길 36","lat":37.55667211,"lng":126.97894485,"category":"민간개방","hours":"24시간","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-291102","name":"남산돈가스","address":"서울특별시 중구 소파로 23","lat":37.55609799,"lng":126.97953439,"category":"민간개방","hours":"08:00~22:00","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"junggu-683f44aa2faddf7a","name":"오발탄","address":"서울특별시 중구 퇴계로 205 (필동2가)","lat":37.5617534117799,"lng":126.994861496475,"category":"민간개방","hours":null,"generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"동일 도로명주소 건물 대표점","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["민간개방화장실 현황(260611).hwpx","소상공인시장진흥공단_상가(상권)정보_서울_202609.csv"]},{"id":"seoul-289950","name":"을지로동주민센터","address":"서울특별시 중구 을지로3가 65-13","lat":37.56669731,"lng":126.99134999,"category":"공공개방","hours":"08:00~21:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289943","name":"잠두체육회화장실","address":"서울특별시 중구 남산공원길 649","lat":37.55379966,"lng":126.98380269,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"junggu-311e1e801ee1b8d0","name":"본동상가(지하)","address":"서울특별시 중구 남대문시장길 16-4 (남창동)","lat":37.5599132214437,"lng":126.976854666971,"category":"민간개방","hours":null,"generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"동일 도로명주소 건물 대표점","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["민간개방화장실 현황(260611).hwpx","소상공인시장진흥공단_상가(상권)정보_서울_202609.csv"]},{"id":"seoul-289912","name":"호현당화장실","address":"서울특별시 중구 소파로 46","lat":37.5545492,"lng":126.98128328,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289953","name":"을지로3가역(3) 화장실","address":"서울특별시 중구 을지로 129","lat":37.56627504,"lng":126.99265006,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":"가 대합실 역무실 아래 지하 2층","accessNote":"개찰구 안쪽","coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-02-12","sourceDates":{"서울교통공사_역사공중화장실정보_20260212 (1).csv":"2026-02-12"},"sources":["서울시 공중화장실 위치정보.csv","서울교통공사_역사공중화장실정보_20260212 (1).csv"]},{"id":"seoul-289720","name":"목멱산방화장실","address":"서울특별시 중구 남산공원길 609","lat":37.55394057,"lng":126.9898969,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-290547","name":"시청B 지하상가","address":"서울특별시 중구 무교로 6","lat":37.56625411,"lng":126.97915624,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-289915","name":"필동주민센터","address":"서울특별시 중구 퇴계로36길 42","lat":37.56015772,"lng":126.9955974,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289630","name":"관수파출소 1,2층","address":"서울특별시 종로구 삼일대로15길 19","lat":37.56869273,"lng":126.98636415,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-290548","name":"시청A 지하상가","address":"서울특별시 중구 을지로 12","lat":37.56542413,"lng":126.9779561,"category":"공공개방","hours":"06:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-290406","name":"숭례문수입상가","address":"서울특별시 중구 소월로 3","lat":37.55952672,"lng":126.97626705,"category":"민간개방","hours":"06:00~19:00","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-289746","name":"남대문파출소","address":"서울특별시 중구 남대문시장4길 28-16","lat":37.5590137,"lng":126.97639189,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-11-27","sourceDates":{"공중화장실정보_서울중구.csv":"2024-11-27"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-290642","name":"계원빌딩","address":"서울특별시 종로구 청계천로 71","lat":37.56878347,"lng":126.98549997,"category":"민간개방","hours":"06:00~22:30","generalToilet":true,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-289748","name":"남대문시장 공중화장실","address":"서울특별시 중구 남대문시장4길 28-18","lat":37.55896779,"lng":126.97621844,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25","공중화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv","공중화장실 현황(260611).hwpx"]},{"id":"junggu-e1143f8c7acd1d2f","name":"충무로 진양상가(귀금속)","address":"서울특별시 중구 퇴계로 217 (충무로4가)","lat":37.5624292011506,"lng":126.995936697295,"category":"민간개방","hours":null,"generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"동일 도로명주소 건물 대표점","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["민간개방화장실 현황(260611).hwpx","소상공인시장진흥공단_상가(상권)정보_서울_202609.csv"]},{"id":"seoul-291113","name":"한외빌딩","address":"서울특별시 중구 다동길 43","lat":37.56821796,"lng":126.98161478,"category":"민간개방","hours":"07:00~21:00","generalToilet":null,"accessible":null,"babyChanging":null,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-06-11","sourceDates":{"민간개방화장실 현황(260611).hwpx":"2026-06-11"},"sources":["서울시 공중화장실 위치정보.csv","민간개방화장실 현황(260611).hwpx"]},{"id":"seoul-289914","name":"한국관광공사","address":"서울특별시 중구 청계천로 40","lat":37.56852861,"lng":126.98162726,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289741","name":"다동소공원","address":"서울특별시 중구 다동길 15","lat":37.56804819,"lng":126.98040107,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-11-19","sourceDates":{"공중화장실정보_서울중구.csv":"2024-11-19"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289944","name":"인현 지하상가","address":"서울특별시 중구 마른내로 70","lat":37.56428003,"lng":126.99575269,"category":"공공개방","hours":"06:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289710","name":"서울시청 본관 B1층 시민청 출입구","address":"서울특별시 중구 세종대로 110","lat":37.56631736,"lng":126.97782918,"category":"공공개방","hours":"07:00~22:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-289602","name":"시청역(1) 화장실","address":"서울특별시 중구 세종대로 99","lat":37.56543856,"lng":126.9769832,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":"지하1층 5번출구 부근","accessNote":"개찰구 바깥","coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-02-12","sourceDates":{"서울교통공사_역사공중화장실정보_20260212 (1).csv":"2026-02-12"},"sources":["서울시 공중화장실 위치정보.csv","서울교통공사_역사공중화장실정보_20260212 (1).csv"]},{"id":"seoul-289958","name":"을지3구역 지하상가","address":"서울특별시 중구 을지로 131","lat":37.56644535,"lng":126.99407754,"category":"공공개방","hours":"06:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":null,"sourceDates":{},"sources":["서울시 공중화장실 위치정보.csv"]},{"id":"seoul-289758","name":"1호터널","address":"서울특별시 중구 남산공원길 507","lat":37.55433669,"lng":126.99282399,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289917","name":"태평로파출소","address":"서울특별시 중구 다동길 11","lat":37.56800796,"lng":126.9799914,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-11-27","sourceDates":{"공중화장실정보_서울중구.csv":"2024-11-27"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289960","name":"예금보험공사","address":"서울특별시 중구 청계천로 30","lat":37.5685021,"lng":126.98079672,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289584","name":"시청역(2)(지하2층) 화장실","address":"서울특별시 중구 서소문로 133-2","lat":37.56357094,"lng":126.9753739,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":"지하2층 환승통로","accessNote":"개찰구 바깥","coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-02-12","sourceDates":{"서울교통공사_역사공중화장실정보_20260212 (1).csv":"2026-02-12"},"sources":["서울시 공중화장실 위치정보.csv","서울교통공사_역사공중화장실정보_20260212 (1).csv"]},{"id":"seoul-289601","name":"시청역(2)(지하1층) 화장실","address":"서울특별시 중구 서소문로 133-2","lat":37.56357094,"lng":126.9753739,"category":"공공개방","hours":"05:00~24:00","generalToilet":true,"accessible":true,"babyChanging":true,"detail":"지하1층 9,10번출구 옆","accessNote":"개찰구 안쪽","coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2026-02-12","sourceDates":{"서울교통공사_역사공중화장실정보_20260212 (1).csv":"2026-02-12"},"sources":["서울시 공중화장실 위치정보.csv","서울교통공사_역사공중화장실정보_20260212 (1).csv"]},{"id":"seoul-289712","name":"서소문파출소","address":"서울특별시 중구 서소문로 131-1","lat":37.56382651,"lng":126.97546696,"category":"공공개방","hours":"09:00~18:00","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-11-27","sourceDates":{"공중화장실정보_서울중구.csv":"2024-11-27"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"seoul-289916","name":"필동공영주차장 화장실","address":"서울특별시 중구 필동로 55","lat":37.55659947,"lng":126.99587209,"category":"공공개방","hours":"24시간","generalToilet":true,"accessible":true,"babyChanging":false,"detail":null,"accessNote":null,"coordinateMethod":"서울시 화장실 위치좌표","sourceDate":"2024-07-25","sourceDates":{"공중화장실정보_서울중구.csv":"2024-07-25"},"sources":["서울시 공중화장실 위치정보.csv","공중화장실정보_서울중구.csv"]},{"id":"store-shinsegae-main","name":"신세계백화점 본점 화장실","address":"서울특별시 중구 소공로 63","lat":37.56092,"lng":126.98113,"accessible":null,"detail":"한국관광공사 안내에 화장실이 있습니다. 화장실 층과 장애인 화장실 위치는 안내데스크(1588-1234)에 문의하세요. 휴점일은 백화점 안내를 확인하세요. 지도 위치는 백화점 건물 기준입니다.","sources":["한국관광공사 VISITKOREA 신세계백화점 본점","신세계백화점 본점 층별 안내"],"category":"백화점","hours":"월~목 10:30~20:00 · 금~일 10:30~20:30","generalToilet":true,"babyChanging":null,"accessNote":"백화점 영업시간 기준","coordinateMethod":"백화점 건물 대표 좌표"},{"id":"store-lotte-main","name":"롯데백화점 본점 화장실","address":"서울특별시 중구 남대문로 81","lat":37.564616,"lng":126.982065,"accessible":true,"detail":"서울 공식 관광정보에 장애인 화장실이 안내되어 있습니다. 화장실 층은 안내데스크(1577-0001)에 문의하세요. 휴점일은 백화점 안내를 확인하세요. 지도 위치는 백화점 건물 기준입니다.","sources":["서울 공식 관광정보 롯데백화점 본점","한국관광공사 열린관광 롯데백화점 본점"],"category":"백화점","hours":"월~목 10:30~20:00 · 금~일 10:30~20:30","generalToilet":true,"babyChanging":null,"accessNote":"백화점 영업시간 기준","coordinateMethod":"백화점 건물 대표 좌표"},{"id":"store-noon-square","name":"눈스퀘어 화장실","address":"서울특별시 중구 명동길 14","lat":37.5634,"lng":126.98287,"hours":"11:00~22:00","accessible":true,"detail":"한국관광공사에서 장애인 화장실을 안내합니다. 마포장애인종합복지관 자료의 안내 위치는 6층입니다. 현재 층과 이용 조건은 방문 전 02-3783-5005로 확인하세요. 지도와 도보 안내는 건물 위치 기준입니다.","sources":["한국관광공사 열린관광 눈스퀘어","마포장애인종합복지관 명동 관람코스"],"category":"상업시설","generalToilet":true,"babyChanging":null,"accessNote":"건물 영업시간 기준","coordinateMethod":"건물 대표 좌표"},{"id":"store-lotte-avenuel-main","name":"롯데백화점 본점 에비뉴엘 화장실","address":"서울특별시 중구 남대문로 73","lat":37.5641952,"lng":126.981707,"hours":"10:30~20:00","accessible":null,"detail":"한국관광공사에서 건물 내 화장실을 안내합니다. 화장실 층, 장애인 화장실 여부, 휴점일은 1577-0001로 확인하세요. 지도와 도보 안내는 건물 위치 기준입니다.","sources":["한국관광공사 열린관광 롯데백화점 본점 에비뉴엘","롤렉스 공식 판매점 롯데 에비뉴엘 본점 주소 안내"],"category":"상업시설","generalToilet":true,"babyChanging":null,"accessNote":"건물 영업시간 기준","coordinateMethod":"건물 대표 좌표"},{"id":"myeongdong-catholic-center","name":"가톨릭회관 공중화장실","address":"서울특별시 중구 명동길 80","lat":37.5642969,"lng":126.9867051,"category":"공중화장실","hours":null,"generalToilet":true,"accessible":null,"babyChanging":null,"detail":"중구청이 개방화장실로 안내한 곳입니다. 현재 개방 시간과 정확한 화장실 위치는 현장 안내를 확인하세요. 지도 핀은 가톨릭회관 건물 위치입니다.","coordinateMethod":"건물 대표 좌표","sources":["서울 중구청 명동 개방화장실 안내"]},{"id":"store-migliore-myeongdong","name":"밀리오레 명동점 화장실","address":"서울특별시 중구 퇴계로 115","lat":37.5609752,"lng":126.984527,"category":"상업시설","hours":null,"generalToilet":true,"accessible":false,"babyChanging":null,"detail":"한국관광공사에서 쇼핑몰 편의시설로 화장실을 안내합니다. 정확한 층, 이용시간, 구매 필요 여부는 현장 직원에게 확인하세요. 도보 안내는 쇼핑몰 건물까지입니다.","coordinateMethod":"건물 대표 좌표","sources":["한국관광공사 VISITKOREA 밀리오레 명동점"]},{"id":"landmark-namsan-cable-car","name":"남산케이블카 하부 승강장 화장실","address":"서울특별시 중구 소파로 83","lat":37.55666,"lng":126.9841,"category":"관광시설","hours":null,"generalToilet":true,"accessible":true,"babyChanging":null,"detail":"하부 승강장에 화장실이 있습니다. 승차권 없이 이용 가능한지와 화장실 개방 시간은 매표소에 확인하세요.","coordinateMethod":"건물 대표 좌표","sources":["남산케이블카 운영사·서울 공식 관광정보"]},{"id":"landmark-n-seoul-tower","name":"N서울타워 화장실","address":"서울특별시 용산구 남산공원길 105","lat":37.551216,"lng":126.988276,"category":"관광시설","hours":null,"generalToilet":true,"accessible":true,"babyChanging":null,"detail":"전망대 입구가 있는 5층에 화장실이 있습니다. 타워 T4층 하늘화장실은 전망대 구역입니다. 층별 출입 조건과 개방 시간은 안내데스크에서 확인하세요.","coordinateMethod":"건물 대표 좌표","sources":["N서울타워 층별 안내·한국관광공사 열린관광"]},{"id":"landmark-bok-money-museum","name":"한국은행 화폐박물관 화장실","address":"서울특별시 중구 남대문로 39","lat":37.562511,"lng":126.979728,"category":"박물관","hours":"화~일 10:00~17:00","generalToilet":true,"accessible":true,"babyChanging":null,"detail":"박물관 관람 시간 기준이며 입장은 16:40에 마감합니다. 중구청은 장애인 화장실을 안내합니다. 화장실 층과 관람 없이 이용 가능한지는 현장에 문의하세요.","coordinateMethod":"건물 대표 좌표","sources":["한국은행 화폐박물관 관람안내·중구청 중구문화관광"]},{"id":"store-lotte-duty-free-myeongdong","name":"롯데면세점 명동본점 화장실","address":"서울특별시 중구 을지로 30","lat":37.564616,"lng":126.982065,"category":"상업시설","hours":"09:30~20:00","generalToilet":true,"accessible":true,"babyChanging":null,"detail":"롯데백화점 본점 건물 9~12층의 면세점 구역입니다. 장애인 화장실 설치가 안내되어 있습니다. 정확한 화장실 층과 이용 조건은 매장 직원에게 확인하세요.","coordinateMethod":"건물 대표 좌표","sources":["한국관광공사 열린관광 롯데면세점·한국면세점협회"]},{"id":"landmark-namsan-library","name":"남산도서관 화장실","address":"서울특별시 용산구 소월로 109","lat":37.5525564,"lng":126.9821581,"category":"도서관","hours":null,"generalToilet":true,"accessible":true,"babyChanging":null,"detail":"한국관광공사 안내 기준 장애인 화장실은 1층 에스컬레이터 뒤, 식당 근처입니다. 도서관 개관 시간과 휴관일을 확인하세요.","coordinateMethod":"건물 대표 좌표","sources":["한국관광공사 열린관광 남산도서관 구내식당·남산도서관"]},{"id":"landmark-ahn-memorial","name":"안중근의사기념관 화장실","address":"서울특별시 중구 소월로 91","lat":37.55347,"lng":126.980406,"category":"기념관","hours":null,"generalToilet":true,"accessible":true,"babyChanging":null,"detail":"한국관광공사 안내 기준 지하 1층에 장애인 화장실이 있습니다. 기념관 관람 시간과 화장실 이용 조건은 입구 안내를 확인하세요.","coordinateMethod":"건물 대표 좌표","sources":["한국관광공사 열린관광 안중근의사기념관"]},{"id":"store-daiso-myeongdong-main","name":"다이소 명동본점 화장실","address":"서울특별시 중구 명동길 43","lat":37.5638729,"lng":126.9846992,"category":"상업시설","hours":"10:00~22:00","generalToilet":true,"accessible":null,"babyChanging":null,"detail":"한국관광공사가 명동길 43 매장의 편의시설로 화장실을 안내합니다. 화장실 층과 외부인 이용 여부는 매장 직원에게 확인하세요.","coordinateMethod":"건물 대표 좌표","sources":["한국관광공사 VISITKOREA 다이소 명동본점"]},{"id":"store-artbox-myeongdong-jungang","name":"명동타워빌딩 아트박스 화장실","address":"서울특별시 중구 명동10길 38","lat":37.5622079,"lng":126.985609,"category":"상업시설","hours":null,"generalToilet":true,"accessible":null,"babyChanging":null,"detail":"한국관광공사가 아트박스 명동중앙점의 편의시설로 화장실을 안내합니다. 정확한 층과 외부인 이용 여부는 매장 직원에게 확인하세요.","coordinateMethod":"건물 대표 좌표","sources":["한국관광공사 VISITKOREA 아트박스 명동중앙점"]},{"id":"store-harmony-mart-station","name":"신일빌딩 별관 하모니마트 명동역점 화장실","address":"서울특별시 중구 명동10길 58","lat":37.5612985,"lng":126.9857554,"category":"상업시설","hours":null,"generalToilet":true,"accessible":null,"babyChanging":null,"detail":"매장은 신일빌딩 별관 지하 1층입니다. 한국관광공사에서 화장실을 안내합니다. 화장실 층과 구매 없이 이용 가능한지는 매장 직원에게 확인하세요.","accessNote":"외부인 이용은 직원 문의","staffRequired":true,"coordinateMethod":"건물 대표 좌표","sources":["한국관광공사 VISITKOREA 하모니마트 명동역점"]},{"id":"store-harmony-mart-myeongdong","name":"경도빌딩 하모니마트 명동점 화장실","address":"서울특별시 중구 명동8길 21-7","lat":37.5629191,"lng":126.9851833,"category":"상업시설","hours":null,"generalToilet":true,"accessible":null,"babyChanging":null,"detail":"한국관광공사가 명동8길 21-7 매장의 편의시설로 화장실을 안내합니다. 정확한 층과 구매 없이 이용 가능한지는 매장 직원에게 확인하세요.","accessNote":"외부인 이용은 직원 문의","staffRequired":true,"coordinateMethod":"건물 대표 좌표","sources":["한국관광공사 VISITKOREA 하모니마트 명동점"]},{"id":"store-namdaemun-mesa","name":"남대문 메사 화장실","address":"서울특별시 중구 남대문시장10길 2","lat":37.560547,"lng":126.9798575,"category":"상업시설","hours":null,"generalToilet":true,"accessible":null,"babyChanging":null,"detail":"한국관광공사가 남대문 메사 건물의 편의시설로 화장실을 안내합니다. 현재 이용 가능 여부, 층, 개방 시간은 건물 안내에 확인하세요.","accessNote":"외부인 이용은 직원 문의","staffRequired":true,"coordinateMethod":"건물 대표 좌표","sources":["한국관광공사 VISITKOREA 남대문 메사"]},{"id":"landmark-myeongdong-theater","name":"명동예술극장 화장실","address":"서울특별시 중구 명동길 35","lat":37.5640461,"lng":126.9842201,"category":"공연장","hours":null,"generalToilet":true,"accessible":true,"babyChanging":null,"detail":"국립극단 안내에 따르면 각 층에 일반 화장실이 있고, 3층 로비에 장애인 화장실이 있습니다. 공연을 보지 않는 방문객은 매표소에 이용 가능 여부를 확인하세요.","accessNote":"외부인 이용은 직원 문의","staffRequired":true,"coordinateMethod":"건물 대표 좌표","sources":["국립극단 명동예술극장·한국관광공사 열린관광"]},{"id":"landmark-unesco-nanta","name":"유네스코회관 명동난타극장 안내 화장실","address":"서울특별시 중구 명동길 26","lat":37.5634454,"lng":126.9837667,"category":"복합시설","hours":null,"generalToilet":true,"accessible":true,"babyChanging":null,"detail":"난타 공식 안내에서 유네스코회관 1층 장애인 화장실을 안내합니다. 공연 관람 없이 이용 가능한지와 출입 동선은 건물 직원에게 먼저 확인하세요.","accessNote":"외부인 이용은 직원 문의","staffRequired":true,"coordinateMethod":"건물 대표 좌표","sources":["명동 난타 공식 휠체어 이용 안내"]},{"id":"hotel-lotte-city-myeongdong","name":"롯데시티호텔 명동 공용부 화장실","address":"서울특별시 중구 삼일대로 362","lat":37.5668872,"lng":126.9879532,"category":"호텔","hours":null,"generalToilet":true,"accessible":true,"babyChanging":null,"detail":"한국관광공사 안내 기준 1층에 장애인 화장실이 있습니다.","accessNote":"비투숙객 이용은 프런트 문의","staffRequired":true,"coordinateMethod":"건물 대표 좌표","sources":["한국관광공사 열린관광 롯데시티호텔 명동"]},{"id":"hotel-moxy-myeongdong","name":"목시 서울 명동 공용부 화장실","address":"서울특별시 중구 명동8나길 38","lat":37.5616351,"lng":126.9826974,"category":"호텔","hours":null,"generalToilet":true,"accessible":true,"babyChanging":null,"detail":"한국관광공사 안내 기준 지하 1층과 4층에 장애인 화장실이 있습니다.","accessNote":"비투숙객 이용은 프런트 문의","staffRequired":true,"coordinateMethod":"건물 대표 좌표","sources":["한국관광공사 열린관광 목시 서울 명동"]},{"id":"hotel-voco-myeongdong","name":"보코 서울 명동 공용부 화장실","address":"서울특별시 중구 퇴계로 52","lat":37.5584206,"lng":126.9785583,"category":"호텔","hours":null,"generalToilet":true,"accessible":true,"babyChanging":null,"detail":"호텔 공식 안내에 휠체어 접근이 가능한 공용 화장실이 나옵니다. 정확한 층은 프런트에 문의하세요.","accessNote":"비투숙객 이용은 프런트 문의","staffRequired":true,"coordinateMethod":"건물 대표 좌표","sources":["IHG 보코 서울 명동 접근성 안내"]},{"id":"hotel-courtyard-myeongdong","name":"코트야드 메리어트 서울 명동 공용부 화장실","address":"서울특별시 중구 남대문로 9","lat":37.5611997,"lng":126.9768823,"category":"호텔","hours":null,"generalToilet":true,"accessible":true,"babyChanging":null,"detail":"한국관광공사 안내 기준 2층 로비와 조식당 사이에 장애인 화장실이 있습니다. 이전 호텔 이름은 코트야드 메리어트 서울 남대문입니다.","accessNote":"비투숙객 이용은 프런트 문의","staffRequired":true,"coordinateMethod":"건물 대표 좌표","sources":["한국관광공사 열린관광 코트야드 메리어트·메리어트 공식 안내"]},{"id":"hotel-royal-seoul","lat":37.56413,"lng":126.98556,"category":"호텔","hours":null,"generalToilet":true,"accessible":true,"babyChanging":null,"accessNote":"비투숙객 이용은 프런트 문의","staffRequired":true,"coordinateMethod":"건물 대표 좌표","sources":["한국관광공사 열린관광 로얄호텔서울"],"name":"로얄호텔서울 공용부 화장실","address":"서울특별시 중구 명동길 61","detail":"한국관광공사 안내 기준 1층 로비 앞 장애인용 화장실이 있습니다."},{"id":"hotel-nine-tree-myeongdong","lat":37.561579,"lng":126.986055,"category":"호텔","hours":null,"generalToilet":true,"accessible":true,"babyChanging":null,"accessNote":"비투숙객 이용은 프런트 문의","staffRequired":true,"coordinateMethod":"건물 대표 좌표","sources":["한국관광공사 열린관광 나인트리 바이 파르나스 서울 명동 1"],"name":"나인트리 바이 파르나스 서울 명동 1 공용부 화장실","address":"서울특별시 중구 명동10길 51","detail":"한국관광공사 안내 기준 3층 장애인용 화장실이 있습니다."},{"id":"hotel-ibis-ambassador-myeongdong","lat":37.564316,"lng":126.982635,"category":"호텔","hours":null,"generalToilet":true,"accessible":true,"babyChanging":null,"accessNote":"비투숙객 이용은 프런트 문의","staffRequired":true,"coordinateMethod":"건물 대표 좌표","sources":["한국관광공사 열린관광 이비스 앰배서더 서울 명동"],"name":"이비스 앰배서더 서울 명동 공용부 화장실","address":"서울특별시 중구 남대문로 78","detail":"한국관광공사 안내 기준 19층 장애인용 화장실이 있습니다."},{"id":"hotel-pj-myeongdong","lat":37.5649141,"lng":126.9956809,"category":"호텔","hours":null,"generalToilet":true,"accessible":true,"babyChanging":null,"accessNote":"비투숙객 이용은 프런트 문의","staffRequired":true,"coordinateMethod":"건물 대표 좌표","sources":["한국관광공사 열린관광 호텔 PJ"],"name":"호텔 PJ 공용부 화장실","address":"서울특별시 중구 마른내로 71","detail":"한국관광공사 안내 기준 2층 장애인용 화장실이 있습니다."},{"id":"hotel-westin-josun-seoul","lat":37.5644665,"lng":126.9799117,"category":"호텔","hours":null,"generalToilet":true,"accessible":false,"babyChanging":null,"accessNote":"비투숙객 이용은 프런트 문의","staffRequired":true,"coordinateMethod":"건물 대표 좌표","sources":["한국관광공사 열린관광 웨스틴 조선 서울"],"name":"웨스틴 조선 서울 공용부 화장실","address":"서울특별시 중구 소공로 106","detail":"1층 로비 옆과 지하 1층 조식당 엘리베이터 옆 일반 화장실이 있습니다. 한국관광공사 안내에는 장애인용 칸이 있으나 휠체어 접근이 어렵다고 명시되어 있습니다."},{"id":"hotel-lotte-seoul","lat":37.5653459,"lng":126.9810075,"category":"호텔","hours":null,"generalToilet":true,"accessible":false,"babyChanging":null,"accessNote":"비투숙객 이용은 프런트 문의","staffRequired":true,"coordinateMethod":"건물 대표 좌표","sources":["한국관광공사 열린관광 더그랜드 롯데 서울(롯데호텔 서울)"],"name":"더그랜드 롯데 서울(롯데호텔 서울) 공용부 화장실","address":"서울특별시 중구 을지로 30","detail":"1층 조식당 맞은편 일반 화장실이 있습니다. 한국관광공사 안내에는 장애인용 칸이 있으나 휠체어 접근이 어렵다고 명시되어 있습니다."},{"id":"landmark-myeongdong-1898-square","name":"명동성당 1898광장 화장실","address":"서울특별시 중구 명동길 74","lat":37.5642,"lng":126.98676,"category":"복합시설","hours":null,"generalToilet":true,"accessible":null,"babyChanging":true,"detail":"명동성당 앞 1898광장 지하 1층에 화장실이 있습니다. 화장실 입구 오른쪽 수유실에 기저귀 교환대가 있습니다. 화장실과 수유실의 개방 시간은 현장 안내를 확인하세요. 지도는 광장 위치를 표시합니다.","coordinateMethod":"광장 대표 좌표","sources":["명동 1898광장 공식 안내·가톨릭신문"]},{"id":"hotel-l7-myeongdong","name":"L7 명동 바이 롯데 화장실","address":"서울특별시 중구 퇴계로 137","lat":37.56138898,"lng":126.98695506,"category":"호텔","hours":null,"generalToilet":true,"accessible":true,"babyChanging":null,"detail":"한국관광공사 안내에 따르면 1층에 장애인 화장실이 있습니다.","accessNote":"비투숙객 이용은 프런트 문의","coordinateMethod":"건물 대표 좌표","sources":["한국관광공사 열린관광 L7 명동 바이 롯데"],"floor":1,"staffRequired":true},{"id":"store-m-plaza-myeongdong","name":"명동 M플라자 화장실","address":"서울특별시 중구 명동8길 27","lat":37.56253123,"lng":126.98516677,"category":"쇼핑센터","hours":null,"generalToilet":true,"accessible":null,"babyChanging":null,"detail":"5층 입점 매장 안내에 화장실이 표시돼 있습니다. 건물 방문객이 이용할 수 있는 공용 화장실의 위치와 이용 조건은 현장에 문의하세요.","accessNote":"화장실 위치·이용 조건은 직원 문의","coordinateMethod":"건물 대표 좌표","sources":["서울글로벌문화체험센터 엠플라자 안내","엠플라자 5층 입점 매장 편의시설 안내"],"staffRequired":true},{"id":"cafe-heytea-myeongdong","name":"헤이티 명동점 화장실","address":"서울특별시 중구 명동8가길 9-1","lat":37.56178904,"lng":126.98555525,"category":"카페","hours":null,"generalToilet":true,"accessible":null,"babyChanging":null,"detail":"매장 화장실이 안내돼 있습니다. 층과 구매 필요 여부는 매장에 문의하세요.","accessNote":"화장실 위치·이용 조건은 직원 문의","coordinateMethod":"건물 대표 좌표","sources":["KORE 명동역 화장실 목록"],"staffRequired":true},{"id":"cafe-bready-post-myeongdong","name":"브레디포스트 명동점 화장실","address":"서울특별시 중구 명동8가길 31","lat":37.56190631,"lng":126.98678779,"category":"카페","hours":null,"generalToilet":true,"accessible":null,"babyChanging":null,"detail":"매장 화장실이 안내돼 있습니다. 층과 구매 필요 여부는 매장에 문의하세요.","accessNote":"화장실 위치·이용 조건은 직원 문의","coordinateMethod":"건물 대표 좌표","sources":["KORE 명동역 화장실 목록"],"staffRequired":true},{"id":"cafe-starbucks-myeongdong-gil","name":"스타벅스 명동길점 화장실","address":"서울특별시 중구 명동10길 41","lat":37.56208884,"lng":126.98587958,"category":"카페","hours":null,"generalToilet":true,"accessible":null,"babyChanging":null,"detail":"매장에서 구매한 뒤 이용할 수 있는 화장실로 안내돼 있습니다. 위치는 매장에 문의하세요.","accessNote":"구매 후 이용","coordinateMethod":"건물 대표 좌표","sources":["스타벅스 코리아 매장 안내","KORE 명동역 화장실 목록"],"purchaseRequired":true},{"id":"cafe-starbucks-myeongdong-jungangro","name":"스타벅스 명동중앙로점 화장실","address":"서울특별시 중구 명동길 60","lat":37.56377396,"lng":126.98575328,"category":"카페","hours":null,"generalToilet":true,"accessible":null,"babyChanging":null,"detail":"매장에서 구매한 뒤 이용할 수 있는 화장실로 안내돼 있습니다. 위치는 매장에 문의하세요.","accessNote":"구매 후 이용","coordinateMethod":"건물 대표 좌표","sources":["스타벅스 코리아 매장 안내","KORE 명동역 화장실 목록"],"purchaseRequired":true},{"id":"hotel-skypark-central-myeongdong","name":"호텔스카이파크 센트럴 명동 화장실","address":"서울특별시 중구 명동9길 16","lat":37.56464642,"lng":126.98523359,"category":"호텔","hours":null,"generalToilet":true,"accessible":null,"babyChanging":null,"detail":"방문 기록에 호텔 화장실이 소개돼 있습니다. 이용 가능 시간과 화장실 층은 프런트에 문의하세요.","accessNote":"비투숙객 이용은 프런트 문의","coordinateMethod":"건물 대표 좌표","sources":["호텔스카이파크 공식 안내","서울 화장실 지도 방문 기록"],"staffRequired":true},{"id":"cafe-metcha-myeongdong","name":"맷차 명동본점 화장실","address":"서울특별시 중구 명동9길 17","lat":37.56462635,"lng":126.98470625,"category":"카페","hours":null,"generalToilet":true,"accessible":null,"babyChanging":null,"detail":"방문 후기에 매장 내부 화장실이 확인됩니다. 이용할 수 있는 층과 구매 필요 여부는 매장에 문의하세요.","accessNote":"화장실 위치·이용 조건은 직원 문의","coordinateMethod":"건물 대표 좌표","sources":["맷차 공식 매장 안내","다이닝코드 맷차 방문 후기"],"staffRequired":true},{"id":"building-ferrum-tower","name":"페럼타워 화장실","address":"서울특별시 중구 을지로5길 19","lat":37.5669394,"lng":126.98414051,"category":"대형빌딩","hours":null,"generalToilet":true,"accessible":null,"babyChanging":null,"detail":"건물 안내와 입점 카페 방문 후기에 화장실이 확인됩니다. 방문객이 쓸 수 있는 층과 출입 조건은 건물 안내데스크나 입점 매장에 문의하세요.","accessNote":"화장실 위치·이용 조건은 직원 문의","coordinateMethod":"건물 대표 좌표","sources":["드로잉 페럼타워 시설 안내","다이닝코드 페럼타워 입점 카페 방문 후기"],"staffRequired":true}]}</script>
 <script src="/kakao-map.js"></script>
+<script src="/phrasebook.js"></script>
+<script src="/facility-translations.js"></script>
 <script>
 const directory=JSON.parse(document.getElementById('restroomData').textContent);
 const places=directory.facilities;
 const byId=id=>document.getElementById(id);
-const panels=['explore','detail','report','settings'];
+const panels=['explore','detail','report','settings','phrasebook'];
+let currentDetail, reportedPlace, phraseId, phraseReturn='explore';
 let saved=new Set();
 try {saved=new Set(JSON.parse(localStorage.getItem('toilet-sos-saved')||'[]'));}catch{}
 let view='explore',browse='explore',mapVisible=true;
@@ -116,7 +172,12 @@ const languages={
  en:['Nearby restrooms','Saved restrooms','Locating…','Your location','Myeongdong Station reference','Closest','Straight-line distance','Retry location','Language','Settings','All','Listed 24h','Public','Purchase required','Show map','Hide map','Explore','Saved','Report','Search by name or address','Open in Google Maps','Back to list','Suggest a correction','Report restroom information','Preview report','Facility name','Issue type','What did you notice?','Default view','List','Map and list','Hours changed','Access changed','Wrong location','New restroom','Map illustration','No matching restrooms.','Sample facilities · illustrative image'],
  ja:['近くのトイレ','保存したトイレ','現在地を確認中…','現在地','明洞駅を基準に表示','最寄り','直線距離','位置を再取得','言語','設定','すべて','24時間登録','公共施設','購入が必要','地図を表示','地図を閉じる','検索','保存','報告','施設名・住所で検索','Google マップで開く','一覧に戻る','修正を報告','トイレ情報を報告','報告のプレビュー','施設名','報告の種類','確認した内容','初期表示','一覧','地図と一覧','営業時間の変更','利用条件の変更','位置の誤り','新しいトイレ','地図イメージ','該当するトイレがありません。','サンプル施設・イメージ画像'],
  'zh-Hans':['附近的洗手间','已收藏的洗手间','正在定位…','当前位置','以明洞站为基准','最近','直线距离','重新定位','语言','设置','全部','登记为24小时','公共设施','消费后可用','显示地图','关闭地图','查找','收藏','反馈','搜索名称或地址','在 Google 地图中打开','返回列表','建议修改','反馈洗手间信息','预览反馈','设施名称','反馈类型','你发现了什么？','默认视图','列表','地图和列表','开放时间变更','使用条件变更','位置错误','新增洗手间','地图示意','没有符合条件的洗手间。','示例设施与示意图片'],
- 'zh-Hant':['附近的洗手間','已收藏的洗手間','正在定位…','目前位置','以明洞站為基準','最近','直線距離','重新定位','語言','設定','全部','登記為24小時','公共設施','消費後可用','顯示地圖','關閉地圖','查找','收藏','回報','搜尋名稱或地址','在 Google 地圖中開啟','返回列表','建議修改','回報洗手間資訊','預覽回報','設施名稱','回報類型','你發現了什麼？','預設檢視','列表','地圖和列表','開放時間變更','使用條件變更','位置錯誤','新增洗手間','地圖示意','沒有符合條件的洗手間。','示例設施與示意圖片']
+ 'zh-Hant':['附近的洗手間','已收藏的洗手間','正在定位…','目前位置','以明洞站為基準','最近','直線距離','重新定位','語言','設定','全部','登記為24小時','公共設施','消費後可用','顯示地圖','關閉地圖','查找','收藏','回報','搜尋名稱或地址','在 Google 地圖中開啟','返回列表','建議修改','回報洗手間資訊','預覽回報','設施名稱','回報類型','你發現了什麼？','預設檢視','列表','地圖和列表','開放時間變更','使用條件變更','位置錯誤','新增洗手間','地圖示意','沒有符合條件的洗手間。','示例設施與示意圖片'],
+ es:["Baños cercanos","Baños guardados","Buscando tu ubicación…","Tu ubicación","Desde la estación de Myeongdong","Más cercano","Distancia en línea recta","Volver a localizarme","Idioma","Ajustes","Todos","Registrado como 24 h","Instalación pública","Compra requerida","Mostrar mapa","Ocultar mapa","Explorar","Guardados","Informar","Buscar por nombre o dirección","Abrir en Google Maps","Volver a la lista","Sugerir una corrección","Informar sobre un baño","Vista previa del informe","Nombre del lugar","Tipo de incidencia","¿Qué observaste?","Vista predeterminada","Lista","Mapa y lista","Cambio de horario","Cambio de acceso","Ubicación incorrecta","Baño nuevo","Ejemplo de mapa","No hay baños que coincidan.","Lugares de ejemplo · imagen ilustrativa"],
+ vi:["Nhà vệ sinh gần đây","Nhà vệ sinh đã lưu","Đang xác định vị trí…","Vị trí của bạn","Lấy ga Myeongdong làm mốc","Gần nhất","Khoảng cách đường chim bay","Thử định vị lại","Ngôn ngữ","Cài đặt","Tất cả","Được ghi nhận mở 24 giờ","Cơ sở công cộng","Cần mua hàng","Hiện bản đồ","Ẩn bản đồ","Khám phá","Đã lưu","Báo cáo","Tìm theo tên hoặc địa chỉ","Mở trong Google Maps","Về danh sách","Đề xuất sửa thông tin","Báo cáo thông tin nhà vệ sinh","Xem trước báo cáo","Tên địa điểm","Loại vấn đề","Bạn nhận thấy gì?","Chế độ xem mặc định","Danh sách","Bản đồ và danh sách","Thay đổi giờ mở cửa","Thay đổi điều kiện sử dụng","Vị trí sai","Nhà vệ sinh mới","Bản đồ minh họa","Không tìm thấy nhà vệ sinh phù hợp.","Địa điểm mẫu · hình minh họa"],
+ th:["ห้องน้ำใกล้เคียง","ห้องน้ำที่บันทึกไว้","กำลังค้นหาตำแหน่ง…","ตำแหน่งของคุณ","อ้างอิงจากสถานีมยองดง","ใกล้ที่สุด","ระยะทางเส้นตรง","ค้นหาตำแหน่งอีกครั้ง","ภาษา","การตั้งค่า","ทั้งหมด","ระบุว่าเปิด 24 ชั่วโมง","สถานที่สาธารณะ","ต้องซื้อสินค้า","แสดงแผนที่","ซ่อนแผนที่","สำรวจ","บันทึกแล้ว","แจ้งข้อมูล","ค้นหาจากชื่อหรือที่อยู่","เปิดใน Google Maps","กลับไปยังรายการ","เสนอให้แก้ไข","แจ้งข้อมูลห้องน้ำ","ดูตัวอย่างรายงาน","ชื่อสถานที่","ประเภทปัญหา","คุณพบอะไร?","มุมมองเริ่มต้น","รายการ","แผนที่และรายการ","เวลาเปิดเปลี่ยน","เงื่อนไขการเข้าใช้เปลี่ยน","ตำแหน่งไม่ถูกต้อง","ห้องน้ำใหม่","แผนที่ตัวอย่าง","ไม่พบห้องน้ำที่ตรงตามเงื่อนไข","สถานที่ตัวอย่าง · ภาพประกอบ"],
+ fil:["Mga malapit na banyo","Mga na-save na banyo","Hinahanap ang lokasyon…","Lokasyon mo","Mula sa Estasyon ng Myeongdong","Pinakamalapit","Distansya sa tuwid na linya","Hanapin muli ang lokasyon","Wika","Mga setting","Lahat","Nakatala bilang bukas nang 24 oras","Pampublikong pasilidad","Kailangang bumili","Ipakita ang mapa","Itago ang mapa","Maghanap","Na-save","Mag-ulat","Maghanap ayon sa pangalan o address","Buksan sa Google Maps","Bumalik sa listahan","Magmungkahi ng pagwawasto","Mag-ulat tungkol sa banyo","Paunang tingin sa ulat","Pangalan ng lugar","Uri ng problema","Ano ang napansin mo?","Default na view","Listahan","Mapa at listahan","Nagbago ang oras","Nagbago ang mga kondisyon sa paggamit","Maling lokasyon","Bagong banyo","Halimbawang mapa","Walang banyong tumutugma.","Mga halimbawang lugar · larawan"],
+ id:["Toilet terdekat","Toilet tersimpan","Mencari lokasi…","Lokasi Anda","Dari Stasiun Myeongdong","Paling dekat","Jarak garis lurus","Coba cari lokasi lagi","Bahasa","Pengaturan","Semua","Tercatat buka 24 jam","Fasilitas umum","Wajib membeli","Tampilkan peta","Sembunyikan peta","Jelajahi","Tersimpan","Laporkan","Cari berdasarkan nama atau alamat","Buka di Google Maps","Kembali ke daftar","Usulkan koreksi","Laporkan informasi toilet","Pratinjau laporan","Nama tempat","Jenis masalah","Apa yang Anda temukan?","Tampilan bawaan","Daftar","Peta dan daftar","Jam buka berubah","Ketentuan akses berubah","Lokasi salah","Toilet baru","Ilustrasi peta","Tidak ada toilet yang sesuai.","Lokasi contoh · gambar ilustrasi"],
 };
 
 const station=[directory.center.lat,directory.center.lng];
@@ -129,15 +190,98 @@ const mapCopy={
  ja:['カカオマップに接続中…','地図を表示するにはJavaScriptキーを設定してください。','キーと登録ドメインをご確認ください。','カカオマップ徒歩ルート'],
  'zh-Hans':['正在连接 Kakao 地图…','请配置 JavaScript 密钥以显示 Kakao 地图。','无法加载 Kakao 地图，请检查密钥和已注册域名。','Kakao 地图步行导航'],
  'zh-Hant':['正在連線 Kakao 地圖…','請設定 JavaScript 金鑰以顯示 Kakao 地圖。','無法載入 Kakao 地圖，請確認金鑰與網域。','Kakao 地圖步行導航'],
+ es:["Conectando con Kakao Map…","Configura la clave JavaScript de Kakao para ver el mapa.","No se pudo cargar Kakao Map. Comprueba la clave y el dominio registrado.","Indicaciones a pie de Kakao Map"],
+ vi:["Đang kết nối Kakao Map…","Hãy thiết lập khóa JavaScript của Kakao để hiển thị bản đồ.","Không tải được Kakao Map. Hãy kiểm tra khóa và tên miền đã đăng ký.","Chỉ đường đi bộ của Kakao Map"],
+ th:["กำลังเชื่อมต่อ Kakao Map…","ตั้งค่าคีย์ JavaScript ของ Kakao เพื่อแสดงแผนที่","โหลด Kakao Map ไม่ได้ โปรดตรวจสอบคีย์และโดเมนที่ลงทะเบียน","เส้นทางเดินจาก Kakao Map"],
+ fil:["Kumokonekta sa Kakao Map…","Itakda ang JavaScript key ng Kakao para makita ang mapa.","Hindi ma-load ang Kakao Map. Suriin ang key at rehistradong domain.","Direksiyon sa paglalakad mula sa Kakao Map"],
+ id:["Menghubungkan ke Kakao Map…","Atur kunci JavaScript Kakao untuk menampilkan peta.","Kakao Map tidak dapat dimuat. Periksa kunci dan domain terdaftar.","Petunjuk jalan kaki dari Kakao Map"],
 };
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fieldFor={general:'generalToilet',accessible:'accessible',changing:'babyChanging'};
 const titleIndex={general:1,accessible:3,changing:4};
 const placePoint=p=>[p.lat,p.lng];
 const stationOrigin=()=>stationOnly||!position||metersBetween(position,station)>directory.radiusM;
-const origin=()=>stationOrigin()?station:position;
+let selectedPlace=null, placeRequest=0, lastSearch;
+const origin=()=>selectedPlace?.point??(stationOrigin()?station:position);
+const originLabel=()=>selectedPlace
+  ? placeCopy[lang][6].replace('{place}',mapPlaceName(selectedPlace.name))
+  : tr(stationOrigin()?'명동역 기준':'현재 위치');
 function tr(word){return languages[lang][languages.ko.indexOf(word)]??word;}
-function placeName(p){return p.name;}
+const uiCopy={
+ ko:['가까운 화장실을 바로 찾아드려요','명동역 반경 1.5km','한국어 현장 명칭 및 주소','정보 확인 필요','등록 화장실','카카오맵 장소 (지도 원문)','오프라인 · 화장실 목록과 회화를 이용할 수 있어요.','미리보기','장소 또는 화장실 검색'],
+ en:['Find a nearby restroom quickly','Within 1.5 km of Myeongdong Station','Korean name and address for showing locally','Check details locally','Registered restrooms','Kakao Map places','Offline · restroom listings and phrases are available.','Preview','Search places or restrooms'],
+ ja:['近くのトイレをすぐに探せます','明洞駅から半径1.5km','現地で見せる韓国語の名称と住所','現地でご確認ください','登録トイレ','カカオマップの場所','オフライン・トイレ一覧と会話集は利用できます。','プレビュー','場所またはトイレを検索'],
+ 'zh-Hans':['快速查找附近的洗手间','明洞站周边1.5公里','可出示给当地人的韩文名称和地址','请现场确认','已登记的洗手间','Kakao 地图地点','离线 · 仍可查看洗手间列表和会话。','预览','搜索地点或洗手间'],
+ 'zh-Hant':['快速查找附近的洗手間','明洞站周邊1.5公里','可出示給當地人的韓文名稱和地址','請現場確認','已登記的洗手間','Kakao 地圖地點','離線 · 仍可查看洗手間列表和會話。','預覽','搜尋地點或洗手間'],
+ es:["Encuentra un baño cercano rápidamente","A 1,5 km de la estación de Myeongdong","Nombre y dirección en coreano para mostrar allí","Consulta los detalles en el lugar","Baños registrados","Lugares de Kakao Map","Sin conexión · Puedes consultar la lista de baños y las frases.","Vista previa","Buscar lugares o baños"],
+ vi:["Tìm nhanh nhà vệ sinh gần đây","Trong bán kính 1,5 km quanh ga Myeongdong","Tên và địa chỉ tiếng Hàn để xuất trình tại chỗ","Hãy xác nhận tại chỗ","Nhà vệ sinh trong danh sách","Địa điểm trên Kakao Map","Ngoại tuyến · Vẫn xem được danh sách nhà vệ sinh và câu giao tiếp.","Xem trước","Tìm địa điểm hoặc nhà vệ sinh"],
+ th:["ค้นหาห้องน้ำใกล้คุณได้รวดเร็ว","ภายในรัศมี 1.5 กม. จากสถานีมยองดง","ชื่อและที่อยู่ภาษาเกาหลีสำหรับแสดงที่สถานที่จริง","โปรดสอบถามที่สถานที่จริง","ห้องน้ำที่ลงทะเบียน","สถานที่ใน Kakao Map","ออฟไลน์ · ยังดูรายการห้องน้ำและประโยคสนทนาได้","ดูตัวอย่าง","ค้นหาสถานที่หรือห้องน้ำ"],
+ fil:["Humanap agad ng malapit na banyo","Sa loob ng 1.5 km mula sa Estasyon ng Myeongdong","Pangalan at address sa Korean na maipapakita roon","Kumpirmahin sa mismong lugar","Mga nakalistang banyo","Mga lugar sa Kakao Map","Offline · Makikita pa rin ang listahan ng mga banyo at mga parirala.","Paunang tingin","Maghanap ng lugar o banyo"],
+ id:["Temukan toilet terdekat dengan cepat","Dalam radius 1,5 km dari Stasiun Myeongdong","Nama dan alamat dalam bahasa Korea untuk ditunjukkan di lokasi","Konfirmasi langsung di lokasi","Toilet terdaftar","Tempat di Kakao Map","Luring · Daftar toilet dan frasa tetap tersedia.","Pratinjau","Cari tempat atau toilet"],
+};
+function placeField(p,key){
+ return lang==='ko'?p[key]:FacilityTranslations.facilities[p.id]?.[lang]?.[key]??uiCopy[lang][3];
+}
+function commonLabel(value){
+ if(!value||lang==='ko')return value;
+ return FacilityTranslations.common[value]?.[lang]??uiCopy[lang][3];
+}
+function placeName(p){return placeField(p,'name');}
+const normalizeSearch=value=>value.normalize('NFKC').toLowerCase().replace(/[\s\p{P}]/gu,'');
+const aliases={
+ 'hotel-l7-myeongdong':["L7 호텔 명동","명동 L7","L7 Myeongdong"],
+ 'store-m-plaza-myeongdong':["엠플라자","명동 엠 플라자","M Plaza","솔라리아 니시테츠 호텔","Solaria Nishitetsu Hotel"],
+ 'cafe-heytea-myeongdong':["Hey Tea Myeongdong"],
+ 'cafe-bready-post-myeongdong':["브레디 포스트","Bready Post Myeongdong"],
+ 'cafe-starbucks-myeongdong-gil':["스타벅스 명동10길"],
+ 'cafe-starbucks-myeongdong-jungangro':["스타벅스 명동 중앙로","Starbucks Myeongdong Jungangro"],
+ 'hotel-skypark-central-myeongdong':["스카이파크 센트럴","명동 센트럴빌딩","Skypark Central Myeongdong"],
+ 'cafe-metcha-myeongdong':["맷차 명동","METCHA Myeongdong"],
+ 'building-ferrum-tower':["FerrumTower","을지로 페럼타워"],
+ 'landmark-myeongdong-1898-square':['1898 광장','명동성당','1898 Square','Myeongdong Cathedral','明洞聖堂','明洞圣堂','1898廣場','1898广场'],
+ 'hotel-royal-seoul':['로얄 호텔','로열호텔서울','Royal Seoul Hotel'],
+ 'hotel-nine-tree-myeongdong':['나인트리 명동','나인트리호텔 명동','Nine Tree Myeongdong'],
+ 'hotel-ibis-ambassador-myeongdong':['이비스 명동','타임워크명동빌딩','Ibis Myeongdong'],
+ 'hotel-pj-myeongdong':['호텔PJ','호텔 피제이','PJ Hotel Myeongdong'],
+ 'hotel-westin-josun-seoul':['조선호텔','웨스틴조선호텔','Westin Seoul'],
+ 'hotel-lotte-seoul':['롯데호텔 본점','Lotte Hotel Main Tower','Grand Lotte Seoul'],
+ 'hotel-lotte-city-myeongdong':['롯데시티명동','Lotte City Hotel','Lotte City Myeongdong'],
+ 'hotel-moxy-myeongdong':['목시 호텔','Moxy Myeongdong','Moxy Seoul'],
+ 'hotel-voco-myeongdong':['보코 명동','voco Myeongdong','voco Seoul'],
+ 'hotel-courtyard-myeongdong':['코트야드 서울 남대문','코트야드 메리어트 서울 남대문','Courtyard Seoul Namdaemun','Courtyard Seoul Myeongdong'],
+ 'store-harmony-mart-station':['신일빌딩','Harmony Mart Myeongdong Station','ハーモニーマート明洞駅'],
+ 'store-harmony-mart-myeongdong':['경도빌딩','Harmonymart Myeongdong','ハーモニーマート明洞'],
+ 'store-namdaemun-mesa':['메사빌딩','MESA Mall','남대문메사'],
+ 'landmark-myeongdong-theater':['국립극단 명동','Myeongdong Theater','明洞劇場'],
+ 'landmark-unesco-nanta':['유네스코빌딩','명동난타극장','Myeongdong Nanta Theater','UNESCO Building'],
+ 'landmark-ahn-memorial':['안중근 기념관','An Jung-geun Memorial Hall'],
+ 'store-artbox-myeongdong-jungang':['아트박스 명동중앙점','명동타워','ARTBOX Myeongdong'],
+ 'store-daiso-myeongdong-main':['다이소 명동길','Daiso Myeongdong Main Store'],
+ 'landmark-namsan-cable-car':['남산 케이블카','Namsan Cable Car','南山缆车','南山纜車'],
+ 'landmark-n-seoul-tower':['남산타워','남산서울타워','Namsan Tower','Seoul Tower','南山塔','南山ソウルタワー'],
+ 'landmark-bok-money-museum':['Bank of Korea Museum','BOK Money Museum','韓国銀行貨幣博物館'],
+ 'store-lotte-duty-free-myeongdong':['Lotte Duty Free','롯데 면세점','樂天免稅店','乐天免税店'],
+ 'store-migliore-myeongdong':['명동밀리오레','명동 밀레오레','밀레오레 명동','Migliore Myeongdong','明洞ミリオレ','明洞Migliore'],
+ 'seoul-289949':['Euljiro 1-ga','Euljiro 1(il)-ga'],
+ 'seoul-289954':['Euljiro 3-ga','Euljiro 3(sam)-ga'],
+ 'seoul-289953':['Euljiro 3-ga','Euljiro 3(sam)-ga'],
+ 'store-shinsegae-main':['Shinsegae','Shinseggye','Shinsegye','Shinsegae Main Store','Shinsegae Main Branch','新世界百貨公司'],
+ 'store-lotte-main':['Lotte Main Store','Lotte Main Branch','樂天百貨本店'],
+ 'store-noon-square':['Noonsquare','Nuun Square'],
+};
+const searchIndex=places.map(p=>[p,[
+ p.name,p.address,...(aliases[p.id]||[]),
+ ...Object.values(FacilityTranslations.facilities[p.id]||{}).flatMap(fields=>[fields.name,fields.address]),
+].map(normalizeSearch)]);
+function findFacilities(query){
+ const key=normalizeSearch(query);
+ return key?searchIndex.filter(([,terms])=>terms.some(term=>term.includes(key))).map(([place])=>place):[];
+}
+function refreshConnection(){
+ const status=byId('connectionStatus');
+ status.hidden=navigator.onLine;
+ status.textContent=uiCopy[lang][6];
+}
 function metersBetween([lat,lon],[targetLat,targetLon]){
  const rad=Math.PI/180;
  const h=Math.sin((targetLat-lat)*rad/2)**2+Math.cos(lat*rad)*Math.cos(targetLat*rad)*Math.sin((targetLon-lon)*rad/2)**2;
@@ -145,8 +289,16 @@ function metersBetween([lat,lon],[targetLat,targetLon]){
 }
 function distance(p){return metersBetween(origin(),placePoint(p));}
 function metersLabel(m){return m<1000?Math.round(m)+' m':(m/1000).toFixed(1)+' km';}
-function hoursLabel(p){return p.hours==='24시간'?extraCopy[lang][0]:p.hours||extraCopy[lang][9];}
-function matchesNeed(p){return need==='always'?p.hours==='24시간':p[fieldFor[need]]===true;}
+function hoursLabel(p){
+ if(!p.hours)return extraCopy[lang][9];
+ if(p.hours==='24시간')return extraCopy[lang][0];
+ return /^\d{1,2}:\d{2}~\d{1,2}:\d{2}$/.test(p.hours)?p.hours:commonLabel(p.hours);
+}
+function matchesNeed(p){
+ if(need==='always')return p.hours==='24시간';
+ if(need==='general'&&p.generalToilet==null)return p.category==='민간개방';
+ return p[fieldFor[need]]===true;
+}
 function selectedTitle(){return need==='always'?extraCopy[lang][0]:flowCopy[lang][titleIndex[need]];}
 const localizationRoot=byId('app');
 const staticLabels=[];
@@ -157,7 +309,7 @@ for(let node=walker.nextNode();node;node=walker.nextNode()){
 }
 
 function updateLocation(){
- byId('locationStatus').textContent=tr(!stationOnly&&locating?'현재 위치 확인 중…':stationOrigin()?'명동역 기준':'현재 위치');
+ byId('locationStatus').textContent=!selectedPlace&&!stationOnly&&locating?tr('현재 위치 확인 중…'):originLabel();
 }
 function locate(){
  const request=++locationRequest;
@@ -171,13 +323,18 @@ function locate(){
    locating=false;render();
  },{timeout:8000,maximumAge:60000});
 }
-const languageNames={ko:'한국어',en:'English',ja:'日本語','zh-Hans':'简体中文','zh-Hant':'繁體中文'};
+const languageNames={ko:'한국어',en:'English',ja:'日本語','zh-Hans':'简体中文','zh-Hant':'繁體中文',es:'Español',vi:'Tiếng Việt',th:'ไทย',fil:'Filipino',id:'Bahasa Indonesia'};
 const flowCopy={
  ko:['어떤 화장실이 필요하세요?','일반 화장실','가까운 순서로 보여드려요','장애인 화장실','기저귀 교환대','설치가 확인된 곳만 보여드려요','내 주변 찾기','명동역 기준으로 찾기','길찾기','설치가 확인된 시설이 없어요.','뒤로','언어'],
  en:['What kind of restroom do you need?','Standard restroom','Sorted by distance','Accessible restroom','Baby changing station','Only verified facilities are shown','Find near me','Search from Myeongdong Station','Directions','No facilities with verified amenities are available.','Back','Language'],
  ja:['どんなトイレをお探しですか？','一般トイレ','近い順に表示します','バリアフリートイレ','おむつ交換台','設置が確認できた施設のみ表示します','現在地周辺で探す','明洞駅を基準に探す','経路','設置が確認できた施設はありません。','戻る','言語'],
  'zh-Hans':['您需要哪种洗手间？','普通洗手间','按距离排序','无障碍洗手间','婴儿换尿布台','仅显示已确认设施的地点','查找附近','以明洞站为中心查找','路线','没有已确认设施的地点。','返回','语言'],
- 'zh-Hant':['您需要哪種洗手間？','一般洗手間','按距離排序','無障礙洗手間','嬰兒換尿布台','僅顯示已確認設施的地點','尋找附近','以明洞站為中心搜尋','路線','沒有已確認設施的地點。','返回','語言']
+ 'zh-Hant':['您需要哪種洗手間？','一般洗手間','按距離排序','無障礙洗手間','嬰兒換尿布台','僅顯示已確認設施的地點','尋找附近','以明洞站為中心搜尋','路線','沒有已確認設施的地點。','返回','語言'],
+ es:["¿Qué tipo de baño necesitas?","Baño estándar","Ordenados por distancia","Baño accesible","Cambiador para bebés","Solo se muestran lugares con esta instalación confirmada","Buscar cerca de mí","Buscar desde la estación de Myeongdong","Indicaciones","No hay lugares con instalaciones verificadas.","Volver","Idioma"],
+ vi:["Bạn cần loại nhà vệ sinh nào?","Nhà vệ sinh thông thường","Sắp xếp theo khoảng cách","Nhà vệ sinh tiếp cận được","Bàn thay tã cho bé","Chỉ hiện nơi đã xác nhận có tiện ích này","Tìm quanh tôi","Tìm từ ga Myeongdong","Chỉ đường","Không có địa điểm có tiện ích đã xác nhận.","Quay lại","Ngôn ngữ"],
+ th:["คุณต้องการห้องน้ำแบบไหน?","ห้องน้ำทั่วไป","เรียงตามระยะทาง","ห้องน้ำที่ใช้รถเข็นได้","โต๊ะเปลี่ยนผ้าอ้อม","แสดงเฉพาะสถานที่ที่ยืนยันว่ามีสิ่งอำนวยความสะดวกนี้","ค้นหาใกล้ฉัน","ค้นหาจากสถานีมยองดง","เส้นทาง","ไม่พบสถานที่ที่ยืนยันว่ามีสิ่งอำนวยความสะดวกนี้","กลับ","ภาษา"],
+ fil:["Anong uri ng banyo ang kailangan mo?","Karaniwang banyo","Nakaayos ayon sa distansya","Banyong naa-access ng wheelchair","Lugar na palitan ng lampin","Mga lugar lang na kumpirmadong may pasilidad na ito","Maghanap malapit sa akin","Maghanap mula sa Estasyon ng Myeongdong","Direksiyon","Walang lugar na may kumpirmadong pasilidad.","Bumalik","Wika"],
+ id:["Jenis toilet apa yang Anda perlukan?","Toilet biasa","Diurutkan berdasarkan jarak","Toilet aksesibel","Meja ganti popok","Hanya lokasi yang terkonfirmasi memiliki fasilitas ini","Cari di sekitar saya","Cari dari Stasiun Myeongdong","Petunjuk arah","Tidak ada lokasi dengan fasilitas yang terverifikasi.","Kembali","Bahasa"],
 };
 const extraCopy={
  ko:['24시간 개방','자료에 24시간으로 표시된 곳만 보여드려요','공공데이터 · 직선거리','지도 배경을 불러오지 못했습니다. 화장실 핀과 목록은 사용할 수 있습니다.','도보 경로를 찾고 있습니다.','도보 경로를 불러오지 못했습니다.','도보 길찾기','건물 주변까지의 예상 경로입니다.','경로 닫기','이용시간 확인 필요','다시 시도'],
@@ -185,11 +342,58 @@ const extraCopy={
  ja:['24時間開放','24時間開放と記載されている施設のみ','公共データ・直線距離','地図の背景を読み込めません。ピンと一覧は利用できます。','徒歩ルートを検索中…','徒歩ルートを読み込めませんでした。','徒歩ルート','建物付近までの目安です。','ルートを閉じる','利用時間は要確認','再試行'],
  'zh-Hans':['24小时开放','只显示资料中标为24小时开放的设施','公共数据 · 直线距离','地图底图无法加载，仍可使用图钉和列表。','正在查找步行路线…','无法加载步行路线。','步行导航','路线预计到达建筑物附近。','关闭路线','请确认开放时间','重试'],
  'zh-Hant':['24小時開放','只顯示資料中標為24小時開放的設施','公共資料 · 直線距離','地圖底圖無法載入，仍可使用圖釘和清單。','正在查找步行路線…','無法載入步行路線。','步行導航','路線預計到達建築物附近。','關閉路線','請確認開放時間','重試'],
+ es:["Abierto 24 horas","Solo lugares registrados como abiertos las 24 horas","Datos públicos · distancia en línea recta","No se pudo cargar el mapa base. Los marcadores y la lista siguen disponibles.","Buscando una ruta a pie…","No se pudo cargar la ruta a pie.","Cómo llegar a pie","Ruta estimada hasta los alrededores del edificio.","Cerrar ruta","Comprueba el horario","Reintentar"],
+ vi:["Mở cửa 24 giờ","Chỉ hiện nơi được ghi nhận mở cửa 24 giờ","Dữ liệu công khai · khoảng cách đường chim bay","Không tải được bản đồ nền. Vẫn dùng được ghim và danh sách.","Đang tìm đường đi bộ…","Không tải được đường đi bộ.","Chỉ đường đi bộ","Lộ trình ước tính đến khu vực tòa nhà.","Đóng lộ trình","Kiểm tra giờ mở cửa","Thử lại"],
+ th:["เปิด 24 ชั่วโมง","เฉพาะสถานที่ที่ระบุว่าเปิด 24 ชั่วโมง","ข้อมูลสาธารณะ · ระยะทางเส้นตรง","โหลดแผนที่พื้นฐานไม่ได้ แต่ยังใช้หมุดและรายการได้","กำลังค้นหาเส้นทางเดิน…","โหลดเส้นทางเดินไม่ได้","เส้นทางเดิน","เส้นทางโดยประมาณไปยังบริเวณอาคาร","ปิดเส้นทาง","ตรวจสอบเวลาเปิด","ลองอีกครั้ง"],
+ fil:["Bukas nang 24 oras","Mga lugar lang na nakalistang bukas nang 24 oras","Pampublikong datos · distansya sa tuwid na linya","Hindi ma-load ang mapa. Magagamit pa rin ang mga pin at listahan.","Naghahanap ng ruta sa paglalakad…","Hindi ma-load ang ruta sa paglalakad.","Direksiyon sa paglalakad","Tinatayang ruta hanggang sa paligid ng gusali.","Isara ang ruta","Kumpirmahin ang oras ng pagbubukas","Subukan muli"],
+ id:["Buka 24 jam","Hanya tempat yang tercatat buka 24 jam","Data publik · jarak garis lurus","Peta dasar tidak dapat dimuat. Pin dan daftar tetap tersedia.","Mencari rute jalan kaki…","Rute jalan kaki tidak dapat dimuat.","Petunjuk jalan kaki","Perkiraan rute hingga area sekitar gedung.","Tutup rute","Periksa jam buka","Coba lagi"],
 };
+const placeCopy={
+ ko:['장소에서 찾기','예: 명동성당','장소 검색','장소를 찾고 있어요.','명동역 반경 1.5km 안에 일치하는 장소가 없어요.','장소 검색에 실패했어요. 다시 시도해 주세요.','{place} 기준','장소 기준 해제','장소를 선택하세요.'],
+ en:['Find from a place','e.g. Myeongdong Cathedral','Search places','Finding places…','No matching places within 1.5 km of Myeongdong Station.','Place search failed. Try again.','From {place}','Clear selected place','Select a place.'],
+ ja:['場所から探す','例：明洞聖堂','場所を検索','場所を検索中…','明洞駅から1.5km以内に一致する場所がありません。','検索に失敗しました。もう一度お試しください。','{place}を基準','場所の選択を解除','場所を選択してください。'],
+ 'zh-Hans':['按地点查找','例如：明洞圣堂','搜索地点','正在搜索地点…','明洞站1.5公里内没有匹配的地点。','搜索失败，请重试。','以{place}为起点','清除所选地点','请选择地点。'],
+ 'zh-Hant':['按地點尋找','例如：明洞聖堂','搜尋地點','正在搜尋地點…','明洞站1.5公里內沒有相符的地點。','搜尋失敗，請重試。','以{place}為起點','清除所選地點','請選擇地點。'],
+ es:["Buscar desde un lugar","Ej.: Catedral de Myeongdong","Buscar lugares","Buscando lugares…","No hay lugares que coincidan a menos de 1,5 km de la estación de Myeongdong.","No se pudo buscar. Inténtalo de nuevo.","Desde {place}","Quitar lugar seleccionado","Selecciona un lugar."],
+ vi:["Tìm từ một địa điểm","Ví dụ: Nhà thờ Myeongdong","Tìm địa điểm","Đang tìm địa điểm…","Không có địa điểm phù hợp trong bán kính 1,5 km quanh ga Myeongdong.","Không tìm kiếm được. Hãy thử lại.","Từ {place}","Bỏ chọn địa điểm","Chọn một địa điểm."],
+ th:["ค้นหาจากสถานที่","เช่น มหาวิหารมยองดง","ค้นหาสถานที่","กำลังค้นหาสถานที่…","ไม่พบสถานที่ที่ตรงกันภายใน 1.5 กม. จากสถานีมยองดง","ค้นหาไม่ได้ โปรดลองอีกครั้ง","จาก {place}","ล้างสถานที่ที่เลือก","เลือกสถานที่"],
+ fil:["Maghanap mula sa isang lugar","Hal.: Katedral ng Myeongdong","Maghanap ng lugar","Naghahanap ng mga lugar…","Walang lugar na tumutugma sa loob ng 1.5 km mula sa Estasyon ng Myeongdong.","Hindi matagumpay ang paghahanap. Subukan muli.","Mula sa {place}","Alisin ang piniling lugar","Pumili ng lugar."],
+ id:["Cari dari suatu tempat","Contoh: Katedral Myeongdong","Cari tempat","Mencari tempat…","Tidak ada tempat yang cocok dalam radius 1,5 km dari Stasiun Myeongdong.","Pencarian gagal. Coba lagi.","Dari {place}","Hapus tempat yang dipilih","Pilih sebuah tempat."],
+};
+function placeStatus(index){
+ const status=byId('placeStatus');
+ status.textContent=placeCopy[lang][index]??'';
+ status.hidden=!status.textContent;
+}
+function clearPlaceCandidates(){
+ placeRequest++;
+ lastSearch=null;
+ byId('placeCandidates').replaceChildren();
+ byId('placeCandidates').hidden=true;
+ placeStatus();
+}
+function resetPlace(){
+ selectedPlace=null;
+ byId('placeQuery').value='';
+ clearPlaceCandidates();
+}
 function applyLanguage(code){
+ 
  lang=code;document.documentElement.lang=code;
+ const title=Phrasebook.copy[code][0];
+ byId('welcome').lang=code;
+ byId('welcomeTagline').textContent=uiCopy[code][0];
+ byId('welcomeOptions').setAttribute('aria-label',flowCopy[code][11]);
+ byId('serviceArea').textContent='④ '+uiCopy[code][1];
+ document.querySelector('.dock').setAttribute('aria-label',tr('탐색'));
+ refreshConnection();
+ for(const id of ['mapPhrase','dockPhrase'])byId(id).textContent=title;
+ const labels=placeCopy[code];
+ byId('placeSearchLabel').textContent=labels[0];
+ byId('placeQuery').placeholder=uiCopy[code][8];
+ byId('placeSubmit').textContent=labels[2];
+ byId('placeReset').textContent=labels[7];
  for(const [node,value] of staticLabels)node.nodeValue=tr(value);
- const search=byId('search');search.placeholder=tr('시설명이나 주소 검색');search.setAttribute('aria-label',search.placeholder);
  const copy=flowCopy[code];
  ['needsTitle','generalLabel','generalNote','accessibleLabel','changingLabel','accessibleNote','findNearby','findStation'].forEach((id,index)=>byId(id).textContent=copy[index]);
  byId('changingNote').textContent=copy[5];
@@ -198,7 +402,7 @@ function applyLanguage(code){
  byId('streetMap').setAttribute('aria-label',tr('주변 화장실'));
  byId('retryLocation').textContent=tr('위치 다시 확인');
  for(const id of ['backToWelcome','backToNeeds'])byId(id).setAttribute('aria-label',copy[10]);
- for(const id of ['needsLanguage']){
+ for(const id of ['needsLanguage','liveLanguage']){
    byId(id).value=code;
    byId(id).setAttribute('aria-label',copy[11]);
  }
@@ -207,19 +411,30 @@ function openNeeds(){
  byId('welcome').hidden=true;byId('needs').hidden=false;byId('app').hidden=true;
  window.scrollTo(0,0);
 }
-function choose(code){applyLanguage(code);openNeeds();}
+function rememberLanguage(code){try{localStorage.setItem('toilet-sos-language',code);}catch{}}
+function choose(code){rememberLanguage(code);applyLanguage(code);openNeeds();}
 function startSearch(useStation){
  clearWalk();
- byId('search').value='';
+ resetPlace();
  stationOnly=useStation;
  if(useStation){locationRequest++;locating=false;}
  byId('needs').hidden=true;byId('app').hidden=false;show('explore');window.scrollTo(0,0);
  if(!useStation)locate();
 }
-for(const id of ['needsLanguage']){
+for(const id of ['needsLanguage','liveLanguage']){
  const select=byId(id);
  for(const [code,name] of Object.entries(languageNames))select.add(new Option(name,code));
- select.onchange=()=>{applyLanguage(select.value);if(!byId('app').hidden)render();};
+ select.onchange=()=>{
+   rememberLanguage(select.value);
+   applyLanguage(select.value);
+   if(view==='detail'&&currentDetail)detail(currentDetail);
+   if(view==='explore'||view==='saved')render();
+   if(view==='phrasebook')renderPhrasebook();
+   if(selectedPlace)byId('placeQuery').value=mapPlaceName(selectedPlace.name);
+   if(lastSearch)renderSearchResults(lastSearch);
+   if(activeRoute)renderWalkStatus();
+   if(reportedPlace)byId('reportForm').elements.place.value=placeName(reportedPlace);
+ };
 }
 byId('backToWelcome').onclick=()=>{byId('needs').hidden=true;byId('welcome').hidden=false;window.scrollTo(0,0);};
 byId('backToNeeds').onclick=()=>{clearWalk();openNeeds();};
@@ -235,6 +450,8 @@ function show(next){
  if(next==='explore'||next==='saved') browse=next;
  for(const id of panels) byId(id).hidden=id!==(next==='saved'?'explore':next);
  document.querySelectorAll('.dock button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===next)));
+ if(next!=='phrasebook')Phrasebook.stop();
+ byId('dockPhrase').setAttribute('aria-pressed',String(next==='phrasebook'));
  if(next==='explore'||next==='saved')render();
 }
 
@@ -253,8 +470,8 @@ function plotPlaces(shown){
    mapReady=true;
    byId('mapStatus').textContent='';
    const frame=[...start,...shown.map(p=>p.id)].join('|');
-   KoreaMap.show(start,shown.map(place=>({place,point:placePoint(place),distance:distance(place)})),detail,
-     metersLabel, tr(stationOrigin()?'명동역 기준':'현재 위치'),!activeRoute?.painted&&frame!==lastFrame);
+   KoreaMap.show(start,shown.map(place=>({place:{...place,name:placeName(place)},point:placePoint(place),distance:distance(place)})),p=>detail(places.find(place=>place.id===p.id)),
+     metersLabel, originLabel(),!activeRoute?.painted&&frame!==lastFrame,Boolean(selectedPlace));
    lastFrame=frame;
    drawRoute();
  }).catch(error=>{
@@ -263,18 +480,20 @@ function plotPlaces(shown){
  });
 }
 function render(){
- const search=byId('search').value.trim().replace(/\s+/g,'').toLowerCase();
- const shown=places.filter(p=>(view==='saved'?saved.has(p.id):matchesNeed(p))&&
-   (p.name+' '+p.address).replace(/\s+/g,'').toLowerCase().includes(search)).sort((a,b)=>distance(a)-distance(b));
+ byId('placeSearchForm').hidden=view==='saved';
+ byId('mapPhrase').hidden=view==='saved';
+ byId('placeReset').hidden=!selectedPlace;
+ const shown=places.filter(p=>view==='saved'?saved.has(p.id):matchesNeed(p))
+   .sort((a,b)=>distance(a)-distance(b));
  byId('listTitle').textContent=view==='saved'?tr('저장한 화장실'):selectedTitle();
  byId('streetMap').setAttribute('aria-label',byId('listTitle').textContent);
  byId('dataCaption').textContent=shown.length+(lang==='ko'?'곳':'')+' · '+extraCopy[lang][2];
  byId('results').innerHTML=shown.map((p,index)=>{
-   const tags=[hoursLabel(p),p.accessNote,p.accessible===true?flowCopy[lang][3]:null,p.babyChanging===true?flowCopy[lang][4]:null];
+   const tags=[hoursLabel(p),commonLabel(p.accessNote),p.accessible===true?flowCopy[lang][3]:null,p.babyChanging===true?flowCopy[lang][4]:null];
    return '<article class="place"><div class="place-tags">'+tags.filter(Boolean).map(tag=>'<span class="tag">'+esc(tag)+'</span>').join('')+
-     '</div><div class="row"><button class="place-name" data-place="'+esc(p.id)+'">'+(index+1)+'. '+esc(p.name)+
-     '</button><button class="save" aria-pressed="'+saved.has(p.id)+'" aria-label="'+esc(p.name+' '+tr('저장'))+
-     '" data-save="'+esc(p.id)+'">'+(saved.has(p.id)?'♥':'♡')+'</button></div><p class="muted">'+esc(p.address)+
+     '</div><div class="row"><button class="place-name" data-place="'+esc(p.id)+'">'+(index+1)+'. '+esc(placeName(p))+
+     '</button><button class="save" aria-pressed="'+saved.has(p.id)+'" aria-label="'+esc(placeName(p)+' '+tr('저장'))+
+     '" data-save="'+esc(p.id)+'">'+(saved.has(p.id)?'♥':'♡')+'</button></div><p class="muted">'+esc(placeField(p,'address'))+
      '</p><p class="distance">'+metersLabel(distance(p))+' · '+tr('직선거리')+'</p><button class="action" data-walk="'+esc(p.id)+'">'+extraCopy[lang][6]+'</button></article>';
  }).join('')||'<p class="panel">'+tr('조건에 맞는 화장실이 없어요.')+'</p>';
  byId('map').hidden=!mapVisible;
@@ -284,12 +503,14 @@ function render(){
  updateLocation();
 }
 function detail(p){
- const sources=p.sources.map(esc).join(' · ');
- byId('detail').innerHTML='<div class="panel stack"><button data-view="'+browse+'">'+tr('목록으로')+'</button><h1>'+esc(p.name)+
-   '</h1><p>'+esc(p.address)+'</p><p>'+esc(hoursLabel(p))+'</p>'+
-   (p.detail?'<p>'+esc(p.detail)+'</p>':'')+(p.accessNote?'<p>'+esc(p.accessNote)+'</p>':'')+
+ currentDetail=p;
+ const sources=p.sources.map(value=>esc(commonLabel(value))).join(' · ');
+ byId('detail').innerHTML='<div class="panel stack"><button data-view="'+browse+'">'+tr('목록으로')+'</button><h1>'+esc(placeName(p))+
+   '</h1><p>'+esc(placeField(p,'address'))+'</p><p>'+esc(hoursLabel(p))+'</p>'+
+   (p.detail?'<p>'+esc(placeField(p,'detail'))+'</p>':'')+(p.accessNote?'<p>'+esc(commonLabel(p.accessNote))+'</p>':'')+
+   (lang==='ko'?'':'<details><summary>'+uiCopy[lang][2]+'</summary><p lang="ko">'+esc(p.name)+' · '+esc(p.address)+'</p></details>')+
    '<p class="notice muted">'+sources+'</p><button class="action" data-walk="'+esc(p.id)+'">'+extraCopy[lang][6]+
-   '</button><button data-report="'+esc(p.id)+'">'+tr('정보 수정 제보')+'</button></div>';
+   '</button>'+phraseRecommendations(p)+'<button data-report="'+esc(p.id)+'">'+tr('정보 수정 제보')+'</button></div>';
  show('detail');window.scrollTo(0,0);
 }
 
@@ -301,20 +522,27 @@ function clearWalk(){
 }
 function routeMessage(p,body,retry=false){
  const copy=extraCopy[lang];
- byId('walking').innerHTML='<strong>'+esc(p.name)+'</strong><p>'+body+'</p>'+
+ byId('walking').innerHTML='<strong>'+esc(placeName(p))+'</strong><p>'+body+'</p>'+
    (retry?'<button data-walk="'+esc(p.id)+'">'+copy[10]+'</button>':'')+
    '<button id="closeWalk">'+copy[8]+'</button>';
  byId('closeWalk').onclick=()=>{clearWalk();lastFrame=null;render();};
  byId('walking').hidden=false;
 }
 
+function renderWalkStatus(){
+ const {destination,result,failed}=activeRoute;
+ if(!result)return routeMessage(destination,extraCopy[lang][failed?5:4],Boolean(failed));
+ const minutes=new Intl.NumberFormat(lang,{style:'unit',unit:'minute',unitDisplay:'short'}).format(Math.max(1,Math.ceil(result.duration/60)));
+ const steps=lang==='ko'&&result.steps.length?'<ol class="route-steps">'+result.steps.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol>':'';
+ routeMessage(destination,metersLabel(result.distance)+' · '+esc(minutes)+'<br>'+mapCopy[lang][3]+steps);
+}
 async function walkTo(p){
  clearWalk();
  const start=origin(), controller=new AbortController();
  activeRoute={controller,start,destination:p};
  mapVisible=true;
  show('explore');
- routeMessage(p,extraCopy[lang][4]);
+ renderWalkStatus();
  byId('map').scrollIntoView({block:'start'});
  const timer=setTimeout(()=>controller.abort(),12000);
  try{
@@ -329,30 +557,215 @@ async function walkTo(p){
    if(activeRoute?.controller!==controller)return;
    activeRoute.points=route.points;
    drawRoute();
-   const minutes=new Intl.NumberFormat(lang,{style:'unit',unit:'minute',unitDisplay:'short'}).format(Math.max(1,Math.ceil(route.duration/60)));
-   const steps=lang==='ko'&&route.steps.length?'<ol class="route-steps">'+route.steps.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol>':'';
-   routeMessage(p,metersLabel(route.distance)+' · '+esc(minutes)+'<br>'+mapCopy[lang][3]+steps);
+   activeRoute.result=route;
+   renderWalkStatus();
  }catch{
-   if(activeRoute?.controller===controller)routeMessage(p,extraCopy[lang][5],true);
+   if(activeRoute?.controller===controller){activeRoute.failed=true;renderWalkStatus();}
  }finally{clearTimeout(timer);}
 }
 document.querySelectorAll('[data-lang]').forEach(button=>button.onclick=()=>choose(button.dataset.lang));
-byId('retryLocation').onclick=()=>{stationOnly=false;locate();};
+byId('retryLocation').onclick=()=>{clearWalk();resetPlace();stationOnly=false;locate();};
+byId('placeReset').onclick=()=>{clearWalk();resetPlace();render();byId('placeQuery').focus();};
+byId('placeQuery').oninput=clearPlaceCandidates;
+function renderSearchResults(search){
+ const results=byId('placeCandidates');
+ results.replaceChildren();
+ const appendGroup=(label,items)=>{
+   if(!items.length)return;
+   const heading=document.createElement('strong');
+   heading.textContent=label;
+   results.append(heading);
+   for(const item of items)results.append(item);
+ };
+ const local=search.facilities.map(p=>{
+   const button=document.createElement('button');
+   button.type='button';
+   button.textContent=placeName(p)+' · '+placeField(p,'address');
+   button.onclick=()=>detail(p);
+   return button;
+ });
+ const mapPlaces=search.matches.map(({point,name,address})=>{
+   const button=document.createElement('button');
+   button.type='button';
+   button.textContent=[mapPlaceName(name),mapPlaceAddress(address)].filter(Boolean).join(' · ');
+   button.onclick=()=>{
+     clearWalk();
+     selectedPlace={name,point};
+     lastFrame=null;
+     byId('placeQuery').value=mapPlaceName(name);
+     clearPlaceCandidates();
+     mapVisible=true;
+     render();
+     byId('placeQuery').focus();
+   };
+   return button;
+ });
+ appendGroup(uiCopy[lang][4],local);
+ appendGroup(uiCopy[lang][5],mapPlaces);
+ results.hidden=!results.childElementCount;
+ placeStatus(search.pending?3:search.failed?5:results.hidden?4:8);
+}
+const mapLocales=Phrasebook.codes.filter(code=>code!=='ko');
+const placeAliases=[
+ ['하우스오브신세계 디저트살롱','House of Shinsegae Dessert Salon','ハウス・オブ・新世界 デザートサロン','新世界之家甜品沙龙','新世界之家甜品沙龍',"Salón de postres House of Shinsegae","Tiệm tráng miệng House of Shinsegae","ร้านขนม House of Shinsegae","Dessert salon ng House of Shinsegae","Kedai hidangan penutup House of Shinsegae"],
+ ['강개상인 신세계본점','Ganggae Sangin at Shinsegae Main Store','カンゲサンイン 新世界百貨店本店','Ganggae Sangin（新世界百货总店）','Ganggae Sangin（新世界百貨總店）',"Ganggae Sangin en Shinsegae","Ganggae Sangin tại Shinsegae","Ganggae Sangin ที่ชินเซเก","Ganggae Sangin sa Shinsegae","Ganggae Sangin di Shinsegae"],
+ ['명동성당 가톨릭회관','Myeongdong Cathedral Catholic Center','明洞聖堂 カトリック会館','明洞圣堂天主教会馆','明洞聖堂天主教會館',"Centro Católico de la Catedral de Myeongdong","Trung tâm Công giáo Nhà thờ Myeongdong","ศูนย์คาทอลิกมหาวิหารมยองดง","Sentrong Katoliko ng Katedral ng Myeongdong","Pusat Katolik Katedral Myeongdong"],
+ ['명동성당','Myeongdong Cathedral','明洞聖堂','明洞圣堂','明洞聖堂',"Catedral de Myeongdong","Nhà thờ Myeongdong","มหาวิหารมยองดง","Katedral ng Myeongdong","Katedral Myeongdong"],
+ ['명동역','Myeongdong Station','明洞駅','明洞站','明洞站',"Estación de Myeongdong","Ga Myeongdong","สถานีมยองดง","Estasyon ng Myeongdong","Stasiun Myeongdong"],
+ ['명동예술극장','Myeongdong Theater','明洞芸術劇場','明洞艺术剧场','明洞藝術劇場',"Teatro de Myeongdong","Nhà hát Myeongdong","โรงละครมยองดง","Teatro ng Myeongdong","Teater Myeongdong"],
+ ['신세계백화점 본점','Shinsegae Department Store Main Branch','新世界百貨店 本店','新世界百货总店','新世界百貨總店',"Grandes almacenes Shinsegae, sede principal","Trung tâm thương mại Shinsegae, chi nhánh chính","ห้างชินเซเกสาขาหลัก","Pangunahing sangay ng Shinsegae Department Store","Toserba Shinsegae, cabang utama"],
+ ['롯데백화점 본점 에비뉴엘','Lotte Department Store Avenuel Main Branch','ロッテ百貨店 本店アヴェニュエル','乐天百货总店 AVENUEL 馆','樂天百貨總店 AVENUEL 館',"Grandes almacenes Lotte, sede principal Avenuel","Trung tâm thương mại Lotte, tòa Avenuel chi nhánh chính","ห้างล็อตเต้สาขาหลักอาเวนูเอล","Lotte Department Store Avenuel, pangunahing sangay","Toserba Lotte Avenuel, cabang utama"],
+ ['롯데백화점 본점','Lotte Department Store Main Branch','ロッテ百貨店 本店','乐天百货总店','樂天百貨總店',"Grandes almacenes Lotte, sede principal","Trung tâm thương mại Lotte, chi nhánh chính","ห้างล็อตเต้สาขาหลัก","Pangunahing sangay ng Lotte Department Store","Toserba Lotte, cabang utama"],
+ ['눈스퀘어','Noon Square','ヌーンスクエア','Noon Square 购物中心','Noon Square 購物中心',"Noon Square","Noon Square","นูนสแควร์","Noon Square","Noon Square"],
+];
+const mapTerms=[
+ ['서울특별시','Seoul','ソウル特別市','首尔特别市','首爾特別市',"Seúl","Seoul","กรุงโซล","Seoul","Seoul"],
+ ['서울','Seoul','ソウル','首尔','首爾',"Seúl","Seoul","โซล","Seoul","Seoul"],
+ ['중구','Jung-gu','中区','中区','中區',"Jung-gu","Quận Jung-gu","เขตชุงกู","Jung-gu","Jung-gu"],
+ ['종로구','Jongno-gu','鍾路区','钟路区','鐘路區',"Jongno-gu","Quận Jongno-gu","เขตชงโนกู","Jongno-gu","Jongno-gu"],
+ ['남대문로','Namdaemun-ro','南大門路','南大门路','南大門路',"Namdaemun-ro","Namdaemun-ro","นัมแดมุนโร","Namdaemun-ro","Namdaemun-ro"],
+ ['소공로','Sogong-ro','小公路','小公路','小公路',"Sogong-ro","Sogong-ro","โซกงโร","Sogong-ro","Sogong-ro"],
+ ['명동길','Myeongdong-gil','明洞ギル','明洞街','明洞街',"Myeongdong-gil","Myeongdong-gil","มยองดงกิล","Myeongdong-gil","Myeongdong-gil"],
+ ['명동','Myeongdong','明洞','明洞','明洞',"Myeongdong","Myeongdong","มยองดง","Myeongdong","Myeongdong"],
+ ['퇴계로','Toegye-ro','退渓路','退溪路','退溪路',"Toegye-ro","Toegye-ro","ทเวกเยโร","Toegye-ro","Toegye-ro"],
+ ['을지로','Eulji-ro','乙支路','乙支路','乙支路',"Eulji-ro","Eulji-ro","อึลจีโร","Eulji-ro","Eulji-ro"],
+ ['신세계','Shinsegae','新世界','新世界','新世界',"Shinsegae","Shinsegae","ชินเซเก","Shinsegae","Shinsegae"],
+ ['가톨릭회관','Catholic Center','カトリック会館','天主教会馆','天主教會館',"Centro católico","Trung tâm Công giáo","ศูนย์คาทอลิก","Sentrong Katoliko","Pusat Katolik"],
+ ['후문','rear entrance','裏口','后门','後門',"entrada trasera","lối vào phía sau","ทางเข้าด้านหลัง","pasukan sa likod","pintu masuk belakang"],
+ ['주차장','parking lot','駐車場','停车场','停車場',"aparcamiento","bãi đỗ xe","ที่จอดรถ","paradahan","tempat parkir"],
+ ['교차로','intersection','交差点','交叉路口','交叉路口',"cruce","giao lộ","ทางแยก","interseksiyon","persimpangan"],
+];
+function romanizeHangul(value){
+ const initial=['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+ const vowel=['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+ const final=['','k','k','k','n','n','n','t','l','k','m','l','l','l','p','l','m','p','p','t','t','ng','t','t','k','t','p','t'];
+ return value.replace(/[가-힣]+/g,word=>{
+   const text=Array.from(word,c=>{
+     const index=c.codePointAt(0)-0xac00;
+     return initial[Math.floor(index/588)]+vowel[Math.floor(index%588/28)]+final[index%28];
+   }).join('');
+   return text.charAt(0).toUpperCase()+text.slice(1);
+ });
+}
+function localizeMapText(value,code,terms){
+ if(code==='ko'||!value)return value;
+ const index=mapLocales.indexOf(code)+1;
+ const labels=new Map(terms.map(row=>[row[0],row[index]]));
+ const pattern=[...labels.keys()].sort((a,b)=>b.length-a.length).join('|');
+ return value.split(new RegExp('('+pattern+')','g')).map((part,i)=>i%2?labels.get(part):romanizeHangul(part)).join('');
+}
+function mapPlaceName(name){
+ const exact=placeAliases.find(row=>normalizeSearch(row[0])===normalizeSearch(name));
+ return lang!=='ko'&&exact?exact[mapLocales.indexOf(lang)+1]:localizeMapText(name,lang,[...placeAliases,...mapTerms]);
+}
+function mapPlaceAddress(address){return localizeMapText(address,lang,mapTerms);}
+byId('placeSearchForm').onsubmit=async event=>{
+ event.preventDefault();
+ const query=byId('placeQuery').value.trim();
+ if(!query)return;
+ clearPlaceCandidates();
+ const request=placeRequest;
+ const search={facilities:findFacilities(query),matches:[],pending:navigator.onLine,failed:false};
+ lastSearch=search;
+ renderSearchResults(search);
+ if(!navigator.onLine)return;
+ const translated=placeAliases.find(names=>names.some(name=>normalizeSearch(name)===normalizeSearch(query)));
+ try{
+   const matches=await KoreaMap.searchPlaces(translated?.[0]??query,station,directory.radiusM);
+   search.matches=matches.map(match=>({point:[Number(match.y),Number(match.x)],name:match.place_name,address:match.road_address_name||match.address_name}))
+     .filter(({point})=>point.every(Number.isFinite)&&metersBetween(station,point)<=directory.radiusM);
+ }catch{search.failed=true;}
+ search.pending=false;
+ if(request===placeRequest)renderSearchResults(search);
+};
+window.addEventListener('online',refreshConnection);
+window.addEventListener('offline',refreshConnection);
 
 byId('changeLanguage').onclick=()=>{byId('app').hidden=true;byId('needs').hidden=true;byId('welcome').hidden=false;window.scrollTo(0,0);};
-byId('search').oninput=render;
 byId('toggleMap').onclick=()=>{mapVisible=!mapVisible;render();if(mapVisible)byId('map').scrollIntoView({block:'nearest'});};
 byId('mode').onchange=e=>{mapVisible=e.target.value==='map';};
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
- if(b.dataset.view){if(b.dataset.view==='saved')byId('search').value='';show(b.dataset.view);}
+ if(b.hasAttribute('data-phrase-open'))openPhrasebook(b.dataset.phraseOpen);
+ if(b.dataset.view)show(b.dataset.view);
  if(b.dataset.place)detail(places.find(p=>p.id===b.dataset.place));
  if(b.dataset.walk)walkTo(places.find(p=>p.id===b.dataset.walk));
  if(b.dataset.save){const id=b.dataset.save;if(saved.has(id))saved.delete(id);else saved.add(id);try{localStorage.setItem('toilet-sos-saved',JSON.stringify([...saved]));}catch{}render();}
- if(b.dataset.report){byId('reportForm').elements.place.value=places.find(p=>p.id===b.dataset.report).name;byId('receipt').textContent='';show('report');}
+ if(b.dataset.report){reportedPlace=places.find(p=>p.id===b.dataset.report);byId('reportForm').elements.place.value=placeName(reportedPlace);byId('receipt').textContent='';show('report');}
 });
-byId('reportForm').onsubmit=e=>{e.preventDefault();const data=new FormData(e.currentTarget);byId('receipt').textContent='미리보기 · '+data.get('place')+' · '+data.get('kind')+' · '+data.get('note');};
+byId('reportForm').onsubmit=e=>{e.preventDefault();const data=new FormData(e.currentTarget);byId('receipt').textContent=uiCopy[lang][7]+' · '+data.get('place')+' · '+data.get('kind')+' · '+data.get('note');};
+
+function phraseButton(phrase,attr){
+ return '<button type="button" '+attr+'="'+phrase.id+'"><span aria-hidden="true">'+phrase.icon+'</span> '+esc(phrase.translations[lang].label)+'</button>';
+}
+function phraseRecommendations(place){
+ const copy=Phrasebook.copy[lang];
+ const recommended=Phrasebook.recommendations(place);
+ return (recommended.length?'<div class="phrase-grid" role="group" aria-label="'+esc(copy[9])+'">'+recommended.map(p=>phraseButton(p,'data-phrase-open')).join('')+'</div>':'')+
+   '<button type="button" class="phrase-entry" data-phrase-open><span class="phrase-entry-icon" aria-hidden="true">💬</span>'+esc(copy[10])+'</button>';
+}
+function renderPhrasebook(){
+ const copy=Phrasebook.copy[lang];
+ const phrase=Phrasebook.find(phraseId);
+ byId('phraseTitle').textContent=copy[0];
+ byId('phraseBack').textContent=copy[5];
+ byId('phraseChoices').innerHTML=Phrasebook.phrases.map(p=>phraseButton(p,'data-phrase')).join('');
+ byId('phraseCard').hidden=!phrase;
+ if(!phrase)return;
+ byId('phraseSituation').textContent=phrase.translations[lang].label;
+ byId('phraseTranslation').textContent=phrase.translations[lang].sentence;
+ byId('phrasePrompt').textContent=copy[1];
+ byId('phraseKorean').textContent=phrase.korean;
+ byId('phraseLargeText').textContent=phrase.korean;
+ byId('phraseEnlarge').textContent=copy[2];
+ byId('phrasePlay').textContent=copy[3];
+ byId('phraseCopy').textContent=copy[4];
+ byId('phraseClose').textContent=copy[5];
+ byId('phraseFeedback').textContent='';
+}
+function selectPhrase(id){
+ Phrasebook.stop();
+ phraseId=id;
+ renderPhrasebook();
+ if(id)byId('phraseKorean').focus();
+}
+function openPhrasebook(id){
+ if(view!=='phrasebook')phraseReturn=view;
+ show('phrasebook');
+ window.scrollTo(0,0);
+ selectPhrase(id);
+}
+byId('phraseChoices').onclick=event=>{
+ const choice=event.target.closest('[data-phrase]');
+ if(choice)selectPhrase(choice.dataset.phrase);
+};
+byId('phraseBack').onclick=()=>show(phraseReturn);
+byId('phraseEnlarge').onclick=()=>byId('phraseDialog').showModal();
+byId('phrasePlay').onclick=()=>{
+ const feedback=byId('phraseFeedback');
+ feedback.textContent='';
+ Phrasebook.play(Phrasebook.find(phraseId).korean,()=>{feedback.textContent=Phrasebook.copy[lang][8];});
+};
+byId('phraseCopy').onclick=async()=>{
+ const text=byId('phraseKorean');
+ try{
+   await navigator.clipboard.writeText(text.textContent);
+   byId('phraseFeedback').textContent=Phrasebook.copy[lang][6];
+ }catch{
+   const range=document.createRange();
+   range.selectNodeContents(text);
+   const selection=window.getSelection();
+   selection.removeAllRanges();
+   selection.addRange(range);
+   byId('phraseFeedback').textContent=Phrasebook.copy[lang][7];
+ }
+};
+let storedLanguage;
+try{storedLanguage=localStorage.getItem('toilet-sos-language');}catch{}
+applyLanguage(Phrasebook.codes.includes(storedLanguage)?storedLanguage:'ko');
+if(Phrasebook.codes.includes(storedLanguage))openNeeds();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 </script></body></html>
 
 

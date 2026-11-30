@@ -19,6 +19,7 @@ const KoreaMap = (() => {
       const src = new URL('https://dapi.kakao.com/v2/maps/sdk.js');
       src.searchParams.set('appkey', javascriptKey);
       src.searchParams.set('autoload', 'false');
+      src.searchParams.set('libraries', 'services');
       await new Promise((resolve, reject) => {
         const script = document.createElement('script');
         script.src = src.href;
@@ -33,6 +34,18 @@ const KoreaMap = (() => {
       api.event.addListener(map, 'idle', () => { arrangePins(); drawArrows(); });
     })().catch(error => { loading = null; throw error; });
     return loading;
+  }
+
+  async function searchPlaces(query, center, radius) {
+    await init(center);
+    return new Promise((resolve, reject) => {
+      const service = new api.services.Places();
+      service.keywordSearch(query, (results, status) => {
+        if (status === api.services.Status.OK) resolve(results);
+        else if (status === api.services.Status.ZERO_RESULT) resolve([]);
+        else reject(Error('place_search'));
+      }, {location: coord(center), radius});
+    });
   }
 
   function fit(points) {
@@ -115,8 +128,8 @@ const KoreaMap = (() => {
   }
 
   return {
-    init,
-    show(center, shown, onSelect, metersLabel, origin, reframe) {
+    init, searchPlaces,
+    show(center, shown, onSelect, metersLabel, origin, reframe, focusOnPlace) {
       map.relayout();
       places = remove(places);
       pins = [];
@@ -127,9 +140,11 @@ const KoreaMap = (() => {
         }));
       }
       const centerDot = document.createElement('span');
-      centerDot.className = 'reference-pin';
+      centerDot.className = focusOnPlace ? 'reference-pin selected-place-pin' : 'reference-pin';
       centerDot.title = origin;
-      places.push(overlay(coord(center), centerDot, 6));
+      centerDot.setAttribute('role', 'img');
+      centerDot.setAttribute('aria-label', origin);
+      places.push(overlay(coord(center), centerDot, focusOnPlace ? 12 : 6));
       shown.forEach(({place, point, distance}, index) => {
         const marker = document.createElement('button');
         marker.type = 'button';
@@ -142,7 +157,12 @@ const KoreaMap = (() => {
         places.push(item);
         pins.push({overlay: item, point, size: index === 0 ? 38 : 34});
       });
-      if (reframe) fit([center, ...shown.map(item => item.point)]);
+      if (reframe && focusOnPlace) {
+        map.setLevel(4);
+        map.setCenter(coord(center));
+      } else if (reframe) {
+        fit([center, ...shown.map(item => item.point)]);
+      }
       arrangePins();
     },
     walk(start, end, points) {
