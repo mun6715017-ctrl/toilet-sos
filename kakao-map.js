@@ -2,7 +2,7 @@
 const KoreaMap = (() => {
   let api, map, loading;
   let places = [], route = [], arrows = [], leaders = [];
-  let pins = [], routePoints = [];
+  let pins = [], routePoints = [], destination = null;
   const mapElement = () => document.getElementById('streetMap');
   const coord = ([lat, lng]) => new api.LatLng(lat, lng);
   const remove = layers => { layers.forEach(layer => layer.setMap(null)); return []; };
@@ -100,9 +100,21 @@ const KoreaMap = (() => {
     }
   }
 
+  function addArrow(point, angle, arrival = false) {
+    const element = document.createElement('span');
+    element.className = arrival ? 'walk-arrow arrival-arrow' : 'walk-arrow';
+    element.setAttribute('aria-hidden', 'true');
+    element.style.pointerEvents = 'none';
+    const arrow = element.appendChild(document.createElement('span'));
+    arrow.textContent = '➜';
+    arrow.style.transform = 'rotate(' + angle + 'rad)';
+    arrows.push(overlay(fromPixel(point), element, arrival ? 16 : 15));
+  }
+
   function drawArrows() {
     arrows = remove(arrows);
     const points = routePoints.map(toPixel);
+    if (!points.length || !destination) return;
     const segments = [];
     let total = 0;
     for (let i = 1; i < points.length; i++) {
@@ -111,19 +123,24 @@ const KoreaMap = (() => {
       segments.push({a, b, length, offset: total});
       total += length;
     }
+    const end = points[points.length - 1];
+    const wc = toPixel(destination);
+    // When the route ends at the WC, use the direction of the final approach.
+    let approach = end;
+    for (let i = points.length - 2; i >= 0 && distance(approach, wc) < 2; i--) approach = points[i];
+    const angle = Math.atan2(wc.y - approach.y, wc.x - approach.x);
+    const gap = Math.max(32, distance(end, wc));
+    const arrivalPoint = {x: wc.x - gap * Math.cos(angle), y: wc.y - gap * Math.sin(angle)};
+    addArrow(arrivalPoint, angle, true);
     if (!total) return;
     const count = Math.max(1, Math.min(16, Math.floor(total / 58)));
     for (let i = 1; i <= count; i++) {
       const offset = total * i / (count + 1);
       const {a, b, length, offset: start} = segments.find(segment => offset <= segment.offset + segment.length);
       const ratio = (offset - start) / length;
-      const element = document.createElement('span');
-      element.className = 'walk-arrow';
-      element.setAttribute('aria-hidden', 'true');
-      const arrow = element.appendChild(document.createElement('span'));
-      arrow.textContent = '➜';
-      arrow.style.transform = 'rotate(' + Math.atan2(b.y - a.y, b.x - a.x) + 'rad)';
-      arrows.push(overlay(fromPixel({x: a.x + (b.x - a.x) * ratio, y: a.y + (b.y - a.y) * ratio}), element, 15));
+      const point = {x: a.x + (b.x - a.x) * ratio, y: a.y + (b.y - a.y) * ratio};
+      if (distance(point, arrivalPoint) < 25) continue;
+      addArrow(point, Math.atan2(b.y - a.y, b.x - a.x));
     }
   }
 
@@ -167,6 +184,7 @@ const KoreaMap = (() => {
     },
     walk(start, end, points) {
       routePoints = points;
+      destination = end;
       const path = points.map(coord);
       route.push(drawLine(path, {strokeColor: '#fff', strokeWeight: 9, zIndex: 7}));
       route.push(drawLine(path, {strokeColor: '#176be0', strokeWeight: 5, zIndex: 8}));
@@ -180,6 +198,7 @@ const KoreaMap = (() => {
       drawArrows();
     },
     clearRoute() {
+      destination = null;
       routePoints = [];
       route = remove(route);
       arrows = remove(arrows);

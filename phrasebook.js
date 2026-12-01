@@ -14,7 +14,7 @@ const Phrasebook = (() => {
     ['family','👪','familyRestroom','가족 화장실','아이와 함께 이용할 수 있는 가족 화장실이 있나요?','Family restroom','Is there a family restroom I can use with my child?','ファミリートイレ','子どもと一緒に使えるファミリートイレはありますか？','家庭洗手间','有可以和孩子一起使用的家庭洗手间吗？','親子洗手間','有可以和孩子一起使用的親子洗手間嗎？',"Baño familiar","¿Hay un baño familiar que pueda usar con mi hijo?","Nhà vệ sinh gia đình","Có nhà vệ sinh gia đình để tôi dùng cùng con không ạ?","ห้องน้ำสำหรับครอบครัว","มีห้องน้ำสำหรับครอบครัวที่เข้าใช้กับลูกได้ไหมคะ/ครับ?","Banyo para sa pamilya","May banyong pampamilya po ba na magagamit ko kasama ang anak ko?","Toilet keluarga","Apakah ada toilet keluarga yang bisa saya gunakan bersama anak?"],
   ];
   const copy = {
-    ko:['화장실 찾기 회화','이 문장을 직원에게 보여주세요.','크게 보기','한국어 듣기','복사','닫기','복사했습니다.','문장을 길게 눌러 직접 복사하세요.','이 기기에서 한국어 음성을 재생할 수 없어요. 오프라인에서는 기기에 설치된 음성이 필요해요.','이 시설에 맞는 회화','전체 회화 보기'],
+    ko:['화장실 찾기 회화','이 문장을 직원에게 보여주세요.','큰 글씨로 보기','한국어 듣기','복사','닫기','복사했습니다.','문장을 길게 눌러 직접 복사하세요.','이 기기에서 한국어 음성을 재생할 수 없어요. 오프라인에서는 기기에 설치된 음성이 필요해요.','이 시설에 맞는 회화','전체 회화 보기'],
     en:['Toilet Phrasebook','Show this sentence to a staff member.','Enlarge','Play Korean','Copy','Close','Copied.','Select the sentence to copy it manually.','Korean audio is unavailable. Offline playback requires an installed Korean voice.','Phrases for this restroom','View all phrases'],
     ja:['トイレ会話集','この文をスタッフに見せてください。','拡大表示','韓国語を再生','コピー','閉じる','コピーしました。','文を選択してコピーしてください。','韓国語の音声を再生できません。オフラインでは端末に韓国語の音声が必要です。','この施設で使えるフレーズ','すべてのフレーズを見る'],
     'zh-Hans':['洗手间实用会话','请把这句话出示给工作人员。','放大显示','播放韩语','复制','关闭','已复制。','请选择句子并手动复制。','无法播放韩语语音。离线播放需要设备安装韩语语音。','适用于此设施的会话','查看全部会话'],
