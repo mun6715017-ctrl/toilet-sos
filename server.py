@@ -80,6 +80,32 @@ def kakao_walk(rest, start, end, accessible):
     }
 
 
+def kakao_drive(rest, start, end):
+    params = dict(origin=f'{start[1]},{start[0]}', destination=f'{end[1]},{end[0]}', summary='false')
+    request = urllib.request.Request(
+        'https://apis-navi.kakaomobility.com/v1/directions?' + urllib.parse.urlencode(params),
+        headers={'Authorization': 'KakaoAK ' + rest, 'Accept': 'application/json'},
+    )
+    with urllib.request.urlopen(request, timeout=9) as response:
+        result = json.load(response)
+    route = next((route for route in result['routes'] if route['result_code'] == 0), None)
+    if route is None:
+        return None
+    points, steps = [], []
+    for section in route['sections']:
+        for road in section['roads']:
+            xy = iter(road['vertexes'])
+            for lng, lat in zip(xy, xy, strict=True):
+                point = [lat, lng]
+                if not points or points[-1] != point:
+                    points.append(point)
+        steps.extend(guide['guidance'] for guide in section.get('guides', []) if guide.get('guidance'))
+    if len(points) < 2:
+        return None
+    summary = route['summary']
+    return dict(points=points, distance=summary['distance'], duration=summary['duration'], steps=steps)
+
+
 class Handler(BaseHTTPRequestHandler):
     explicit_env = None
 
@@ -130,7 +156,7 @@ class Handler(BaseHTTPRequestHandler):
         self.respond(200, kind, (ROOT / name).read_bytes())
 
     def do_POST(self):
-        if self.path != '/api/walk':
+        if self.path not in ('/api/walk', '/api/drive'):
             self.json(404, {'error': 'not_found'})
             return
         if self.headers.get('Origin') not in (None, f'http://{self.headers.get("Host")}'):
@@ -153,7 +179,10 @@ class Handler(BaseHTTPRequestHandler):
             self.json(503, {'error': 'rest_key_missing'})
             return
         try:
-            result = kakao_walk(rest, start, end, request.get('accessible') is True)
+            if self.path == '/api/drive':
+                result = kakao_drive(rest, start, end)
+            else:
+                result = kakao_walk(rest, start, end, request.get('accessible') is True)
         except urllib.error.HTTPError as error:
             self.json(502, {'error': 'kakao_service', 'upstreamStatus': error.code})
             return

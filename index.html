@@ -61,7 +61,9 @@ body:has(.intro:not([hidden])) { background:#fdfdfe }
 .place-tags .tag{max-width:100%;overflow-wrap:anywhere}
 .place:first-child {background:#f0f6ff;color:var(--ink);border:1px solid #b9d3fa;min-height:0;display:block}
 .place:first-child .muted {color:#455d7a}
-.place > .action {margin-top:8px;min-height:40px;padding:7px 14px}
+.route-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.route-actions > .action {min-height:40px;padding:7px 10px;overflow-wrap:anywhere}
+.route-actions > .drive-action {background:#e5efff;color:#143d8a;border:1px solid #b9d0f1}
 #mapStatus {font-size:13px;padding:5px 3px}
 .walk-panel {margin:10px 0 14px;border:1px solid #bfd6f2;padding:12px 14px;background:#fff;border-radius:16px}
 .walk-panel a {color:#1b54a7}
@@ -479,6 +481,23 @@ function plotPlaces(shown){
    byId('mapStatus').textContent=error.message==='key_missing'?mapCopy[lang][1]:`${mapCopy[lang][2]} (${location.origin})`;
  });
 }
+const driveCopy={
+ ko:['차량 길찾기','차량 경로를 찾고 있습니다…','차량 경로를 불러오지 못했습니다.','카카오 차량 안내'],
+ en:['Driving directions','Finding a driving route…','Could not load a driving route.','Kakao driving route'],
+ ja:['車のルート','車のルートを検索中…','車のルートを取得できませんでした。','Kakao 車のルート'],
+ 'zh-Hans':['驾车路线','正在查找驾车路线…','无法加载驾车路线。','Kakao 驾车指引'],
+ 'zh-Hant':['開車路線','正在搜尋開車路線…','無法載入開車路線。','Kakao 開車指引'],
+ es:['Ruta en coche','Buscando una ruta en coche…','No se pudo cargar la ruta en coche.','Ruta en coche de Kakao'],
+ vi:['Đường đi ô tô','Đang tìm đường đi ô tô…','Không tải được đường đi ô tô.','Chỉ đường ô tô Kakao'],
+ th:['เส้นทางขับรถ','กำลังค้นหาเส้นทางขับรถ…','โหลดเส้นทางขับรถไม่ได้','เส้นทางขับรถ Kakao'],
+ fil:['Ruta sa kotse','Naghahanap ng ruta sa kotse…','Hindi ma-load ang ruta sa kotse.','Ruta sa kotse ng Kakao'],
+ id:['Rute mobil','Mencari rute mobil…','Rute mobil gagal dimuat.','Rute mobil Kakao'],
+};
+function routeButtons(p){
+ const id=esc(p.id);
+ return '<div class="route-actions"><button type="button" class="action" data-walk="'+id+'">'+esc(extraCopy[lang][6])+
+   '</button><button type="button" class="action drive-action" data-drive="'+id+'">'+esc(driveCopy[lang][0])+'</button></div>';
+}
 function render(){
  byId('placeSearchForm').hidden=view==='saved';
  byId('mapPhrase').hidden=view==='saved';
@@ -494,7 +513,7 @@ function render(){
      '</div><div class="row"><button class="place-name" data-place="'+esc(p.id)+'">'+(index+1)+'. '+esc(placeName(p))+
      '</button><button class="save" aria-pressed="'+saved.has(p.id)+'" aria-label="'+esc(placeName(p)+' '+tr('저장'))+
      '" data-save="'+esc(p.id)+'">'+(saved.has(p.id)?'♥':'♡')+'</button></div><p class="muted">'+esc(placeField(p,'address'))+
-     '</p><p class="distance">'+metersLabel(distance(p))+' · '+tr('직선거리')+'</p><button class="action" data-walk="'+esc(p.id)+'">'+extraCopy[lang][6]+'</button></article>';
+     '</p><p class="distance">'+metersLabel(distance(p))+' · '+tr('직선거리')+'</p>'+routeButtons(p)+'</article>';
  }).join('')||'<p class="panel">'+tr('조건에 맞는 화장실이 없어요.')+'</p>';
  byId('map').hidden=!mapVisible;
  if(mapVisible)plotPlaces(shown);
@@ -509,8 +528,8 @@ function detail(p){
    '</h1><p>'+esc(placeField(p,'address'))+'</p><p>'+esc(hoursLabel(p))+'</p>'+
    (p.detail?'<p>'+esc(placeField(p,'detail'))+'</p>':'')+(p.accessNote?'<p>'+esc(commonLabel(p.accessNote))+'</p>':'')+
    (lang==='ko'?'':'<details><summary>'+uiCopy[lang][2]+'</summary><p lang="ko">'+esc(p.name)+' · '+esc(p.address)+'</p></details>')+
-   '<p class="notice muted">'+sources+'</p><button class="action" data-walk="'+esc(p.id)+'">'+extraCopy[lang][6]+
-   '</button>'+phraseRecommendations(p)+'<button data-report="'+esc(p.id)+'">'+tr('정보 수정 제보')+'</button></div>';
+   '<p class="notice muted">'+sources+'</p>'+routeButtons(p)+phraseRecommendations(p)+
+   '<button data-report="'+esc(p.id)+'">'+tr('정보 수정 제보')+'</button></div>';
  show('detail');window.scrollTo(0,0);
 }
 
@@ -522,35 +541,37 @@ function clearWalk(){
 }
 function routeMessage(p,body,retry=false){
  const copy=extraCopy[lang];
+ const retryAttr=activeRoute.mode==='drive'?'data-drive':'data-walk';
  byId('walking').innerHTML='<strong>'+esc(placeName(p))+'</strong><p>'+body+'</p>'+
-   (retry?'<button data-walk="'+esc(p.id)+'">'+copy[10]+'</button>':'')+
+   (retry?'<button '+retryAttr+'="'+esc(p.id)+'">'+copy[10]+'</button>':'')+
    '<button id="closeWalk">'+copy[8]+'</button>';
  byId('closeWalk').onclick=()=>{clearWalk();lastFrame=null;render();};
  byId('walking').hidden=false;
 }
 
 function renderWalkStatus(){
- const {destination,result,failed}=activeRoute;
- if(!result)return routeMessage(destination,extraCopy[lang][failed?5:4],Boolean(failed));
+ const {destination,result,failed,mode}=activeRoute;
+ const driving=mode==='drive';
+ if(!result)return routeMessage(destination,driving?driveCopy[lang][failed?2:1]:extraCopy[lang][failed?5:4],Boolean(failed));
  const minutes=new Intl.NumberFormat(lang,{style:'unit',unit:'minute',unitDisplay:'short'}).format(Math.max(1,Math.ceil(result.duration/60)));
  const steps=lang==='ko'&&result.steps.length?'<ol class="route-steps">'+result.steps.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol>':'';
- routeMessage(destination,metersLabel(result.distance)+' · '+esc(minutes)+'<br>'+mapCopy[lang][3]+steps);
+ routeMessage(destination,metersLabel(result.distance)+' · '+esc(minutes)+'<br>'+esc(driving?driveCopy[lang][3]:mapCopy[lang][3])+steps);
 }
-async function walkTo(p){
+async function routeTo(p,mode){
  clearWalk();
  const start=origin(), controller=new AbortController();
- activeRoute={controller,start,destination:p};
+ activeRoute={controller,start,destination:p,mode};
  mapVisible=true;
  show('explore');
  renderWalkStatus();
  byId('map').scrollIntoView({block:'start'});
  const timer=setTimeout(()=>controller.abort(),12000);
  try{
-   const response=await fetch('/api/walk',{
+   const response=await fetch(mode==='drive'?'/api/drive':'/api/walk',{
      method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
      body:JSON.stringify({start,end:placePoint(p),accessible:need==='accessible'}),
    });
-   if(!response.ok)throw Error('Could not load walking route');
+   if(!response.ok)throw Error('Could not load route');
    const route=await response.json();
    if(!Array.isArray(route.points)||route.points.length<2||
       !Number.isFinite(route.distance)||!Number.isFinite(route.duration))throw Error('Missing route');
@@ -690,7 +711,8 @@ document.addEventListener('click',e=>{
  if(b.hasAttribute('data-phrase-open'))openPhrasebook(b.dataset.phraseOpen);
  if(b.dataset.view)show(b.dataset.view);
  if(b.dataset.place)detail(places.find(p=>p.id===b.dataset.place));
- if(b.dataset.walk)walkTo(places.find(p=>p.id===b.dataset.walk));
+ if(b.dataset.walk)routeTo(places.find(p=>p.id===b.dataset.walk),'walk');
+ if(b.dataset.drive)routeTo(places.find(p=>p.id===b.dataset.drive),'drive');
  if(b.dataset.save){const id=b.dataset.save;if(saved.has(id))saved.delete(id);else saved.add(id);try{localStorage.setItem('toilet-sos-saved',JSON.stringify([...saved]));}catch{}render();}
  if(b.dataset.report){reportedPlace=places.find(p=>p.id===b.dataset.report);byId('reportForm').elements.place.value=placeName(reportedPlace);byId('receipt').textContent='';show('report');}
 });
